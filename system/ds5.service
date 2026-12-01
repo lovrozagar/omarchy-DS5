@@ -1,0 +1,14 @@
+[Unit]
+Description=DualSense desktop control (cursor, scroll, shortcuts, on-screen keyboard)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Environment=LD_PRELOAD=/usr/lib/libgtk4-layer-shell.so
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 %h/.local/share/ds5/ds5.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
