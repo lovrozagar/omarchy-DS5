@@ -59,6 +59,13 @@ def move_to_focused_monitor(window):
     return monitor
 
 
+def available_size(monitor):
+    """Logical (width, height) an overlay in a corner of monitor may take: minus bars and CORNER_GAP all round."""
+    geometry = monitor.get_geometry()
+    horizontal, vertical = hyprland.reserved_space(monitor.get_connector())
+    return geometry.width - horizontal - 2 * CORNER_GAP, geometry.height - vertical - 2 * CORNER_GAP
+
+
 def _focused_monitor():
     name = hyprland.focused_monitor_name()
     monitors = Gdk.Display.get_default().get_monitors()

@@ -8,6 +8,7 @@ from gi.repository import Gtk4LayerShell as LayerShell
 from .widgets import CORNER_GAP, controls, move_to_focused_monitor, overlay_window, set_class, styled, text
 
 KINDS = ("game", "desktop", "keyboard", "lights", "lost")
+SIZE = (360, 165)       # every toast, whatever it says: fits the widest (keyboard) and tallest (a switch) one
 
 
 class Toast:
@@ -27,7 +28,6 @@ class Toast:
         if not self._window:
             self._build()
         self._fill(announcement)
-        self._window.set_default_size(1, 1)         # shrink to the new content; a window only grows by itself
         move_to_focused_monitor(self._window)       # the game's monitor; remaps the window if it moved
         self._window.set_visible(True)
         self._shown_at, self._seconds = time.monotonic(), announcement.seconds
@@ -77,11 +77,12 @@ class Toast:
                                 edges=[LayerShell.Edge.TOP, LayerShell.Edge.RIGHT],
                                 margins={LayerShell.Edge.TOP: CORNER_GAP, LayerShell.Edge.RIGHT: CORNER_GAP})
         window.connect("map", _let_clicks_through)
-        self._body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        self._body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, vexpand=True)
         self._countdown = styled(Gtk.ProgressBar(fraction=1.0), "countdown")
-        self._card = styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12), "card", "toast")
+        self._card = styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16), "card", "toast")
         self._card.append(self._body)
         self._card.append(self._countdown)
+        self._card.set_size_request(*SIZE)
         self._card.add_tick_callback(self._tick)
         window.set_child(self._card)
         self._window = window

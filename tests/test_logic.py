@@ -329,3 +329,27 @@ class LightsTest(unittest.TestCase):
             self.skipTest("running as root")
         self.lights.toggle()
         self.assertEqual(self.changes, [])
+
+
+class FitTest(unittest.TestCase):
+    def test_fits_already_means_full_size(self):
+        from dualsense.ui.fit import fit_factor
+        self.assertEqual(fit_factor((1000, 1100), (650, 700), (2520, 1400)), 1.0)
+
+    def test_shrinks_by_the_tighter_side_allowing_for_parts_that_do_not_scale(self):
+        from dualsense.ui.fit import PROBE_FACTOR, fit_factor
+        full, probe = (1000, 1100), (650, 700)          # 1100 -> 700 between 1 and 0.6: slope 1000 per unit
+        factor = fit_factor(full, probe, (1880, 1000))
+        self.assertAlmostEqual(factor, 0.9)
+        self.assertLess(factor, 1000 / 1100)            # more than a plain ratio: not everything shrinks
+        self.assertGreater(PROBE_FACTOR, 0)
+
+    def test_never_below_the_minimum(self):
+        from dualsense.ui.fit import MIN_FACTOR, fit_factor
+        self.assertEqual(fit_factor((1000, 1100), (650, 700), (300, 300)), MIN_FACTOR)
+
+    def test_scaled_css_is_scoped_and_keeps_hairlines(self):
+        from dualsense.ui.fit import scaled_css
+        css = scaled_css(0.5, "sheet", ".a, .b { padding: 20px; font-size: 10pt; border: 1px solid red; }\n"
+                                        "@keyframes x { from { opacity: 0; } to { opacity: 1; } }")
+        self.assertEqual(css, ".sheet .a, .sheet .b { padding: 10.00px; font-size: 5.00pt; border: 1px solid red; }")

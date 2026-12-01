@@ -53,7 +53,7 @@ window { background: transparent; }
 .val { font-size: 11.5pt; color: #e4e4e4; }
 
 /* toast: top-right popover for mode changes. The lit state takes the mode's colour. */
-.toast { padding: 14px 16px 12px 16px; min-width: 260px; animation: toast-in 140ms ease-out; }
+.toast { padding: 20px 20px 18px 20px; animation: toast-in 140ms ease-out; }
 @keyframes toast-in { from { opacity: 0; } to { opacity: 1; } }
 .toastlabel { font-size: 8.5pt; font-weight: 800; letter-spacing: 1.5px; color: #6d727b; }
 .toasthead { font-size: 15pt; font-weight: 800; color: #f2f2f2; }

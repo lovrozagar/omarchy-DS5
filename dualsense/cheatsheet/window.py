@@ -1,7 +1,9 @@
 from gi.repository import Gtk
 from gi.repository import Gtk4LayerShell as LayerShell
 
-from ..ui.widgets import CORNER_GAP, controls, move_to_focused_monitor, overlay_window, set_class, styled, text
+from ..ui.fit import FitToScreen
+from ..ui.widgets import (CORNER_GAP, available_size, controls, move_to_focused_monitor, overlay_window, set_class,
+                          styled, text)
 from .content import LEFT_COLUMN, RIGHT_COLUMN, current_layer
 
 MODE_CLASSES = ("kb", "game")
@@ -16,6 +18,7 @@ class CheatSheet:
         self._sections = {}
         self._mode_pill = None
         self._l2_held = False
+        self._fit = FitToScreen("ds5-sheet", self._card)    # smaller styles when the monitor is too small
 
     def toggle(self):
         if self._window:
@@ -42,14 +45,20 @@ class CheatSheet:
         window = overlay_window(self._app, "DualSense controls", "ds5-help",
                                 edges=[LayerShell.Edge.TOP, LayerShell.Edge.RIGHT],
                                 margins={LayerShell.Edge.TOP: CORNER_GAP, LayerShell.Edge.RIGHT: CORNER_GAP})
-        move_to_focused_monitor(window)
-        card = styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14), "card", "helpcard")
-        card.append(self._title_bar())
-        card.append(self._columns())
-        window.set_child(card)
+        window.add_css_class(self._fit.scope)
+        monitor = move_to_focused_monitor(window)
+        if monitor:
+            self._fit.fit(available_size(monitor))
+        window.set_child(self._card())
         window.present()
         self._window = window
         self.update()
+
+    def _card(self):
+        card = styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14), "card", "helpcard")
+        card.append(self._title_bar())
+        card.append(self._columns())
+        return card
 
     def _title_bar(self):
         titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)

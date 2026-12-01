@@ -175,6 +175,9 @@ KEYBOARD, GAME), and the box that applies right now is highlighted.
 
 ![Cheat sheet](docs/cheatsheet.webp)
 
+It fits any screen. On 1440p and up it shows at full size. On smaller screens (1080p, laptops, portrait monitors,
+a TV at scale 2) everything in it shrinks just enough to fit next to your bar, so nothing runs off the edge.
+
 Holding L2 moves the highlight to **Functions**:
 
 ![Cheat sheet with L2 held](docs/cheatsheet-l2.webp)
@@ -244,6 +247,14 @@ Environment variables (mainly for tests):
 | `DS5_SOCKET` | `$XDG_RUNTIME_DIR/ds5.sock` | Socket the `ds5` command talks to |
 
 After editing, run `ds5 restart`.
+
+### Monitors and TVs
+
+Everything is sized in Hyprland's logical pixels, like every other app, so the monitor's scale sets how big ds5 looks.
+Scale is per monitor, and ds5 always opens on the focused one, so a desk monitor at scale 1 and a TV at scale 2 work
+side by side with nothing to switch. On a 4K TV you sit 3 m from, use scale 2 (1.5 if closer), e.g.
+`monitor = HDMI-A-1, 3840x2160@120, auto, 2`. The keyboard sizes itself to the monitor's width, the cheat sheet shrinks
+when it would not fit, and toasts are a fixed 360 × 165.
 
 ## Development
 

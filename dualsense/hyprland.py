@@ -21,6 +21,15 @@ def focused_monitor_name():
     return None
 
 
+def reserved_space(name):
+    """(horizontal, vertical) pixels that bars and docks keep on that monitor (Hyprland: left, top, right, bottom)."""
+    for monitor in command_json("hyprctl", "monitors", "-j") or []:
+        if monitor.get("name") == name:
+            left, top, right, bottom = (monitor.get("reserved") or [0, 0, 0, 0])[:4]
+            return left + right, top + bottom
+    return 0, 0
+
+
 def keyboard_layout():
     """(short, full) name of the layout the real keyboards are on.
 
