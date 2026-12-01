@@ -1,7 +1,7 @@
 from gi.repository import Gtk
 from gi.repository import Gtk4LayerShell as LayerShell
 
-from ..ui.widgets import controls, move_to_focused_monitor, overlay_window, set_class, styled, text
+from ..ui.widgets import CORNER_GAP, controls, move_to_focused_monitor, overlay_window, set_class, styled, text
 from .content import LEFT_COLUMN, RIGHT_COLUMN, current_layer
 
 MODE_CLASSES = ("kb", "game")
@@ -41,7 +41,7 @@ class CheatSheet:
     def _open(self):
         window = overlay_window(self._app, "DualSense controls", "ds5-help",
                                 edges=[LayerShell.Edge.TOP, LayerShell.Edge.RIGHT],
-                                margins={LayerShell.Edge.TOP: 40, LayerShell.Edge.RIGHT: 20})
+                                margins={LayerShell.Edge.TOP: CORNER_GAP, LayerShell.Edge.RIGHT: CORNER_GAP})
         move_to_focused_monitor(window)
         card = styled(Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14), "card", "helpcard")
         card.append(self._title_bar())

@@ -4,7 +4,8 @@ One process:
   * reads the DualSense and its touchpad, both grabbed, so no raw gamepad input or touchpad click
     reaches apps (controller/)
   * sends keys and mouse through one virtual device, ds5-desktop (output.py)
-  * draws the on-screen keyboard and the cheat sheet as layer-shell overlays (keyboard/, cheatsheet/)
+  * draws the on-screen keyboard, the cheat sheet and a top-left toast for mode changes as layer-shell
+    overlays (keyboard/, cheatsheet/, ui/toast.py)
   * opens the keyboard by itself when a text field takes focus, if AUTO is on (focus.py)
 
 Layers: desktop (sticks = cursor / scroll, hold L2 = functions), keyboard (while it is open the
@@ -24,7 +25,9 @@ from .keyboard.window import OnScreenKeyboard
 from .modes import Modes
 from .output import VirtualDevice
 from .system import log, on_main_thread
+from .ui import announcements
 from .ui.style import install_styles
+from .ui.toast import Toast
 
 
 def main():
@@ -41,9 +44,11 @@ def _start(app):
     cheat_sheet = None
     keyboard = OnScreenKeyboard(app, device, modes, on_visibility_change=lambda: cheat_sheet.update())
     cheat_sheet = CheatSheet(app, modes, keyboard)
+    toast = Toast(app)
 
     modes.when_auto_open_changes(keyboard.auto_open_changed)
-    modes.when_game_changes(lambda: on_main_thread(_after_game_change, modes, keyboard, cheat_sheet))
+    modes.when_auto_open_changes(lambda: toast.show(announcements.keyboard_auto(modes.auto_open)))  # main thread
+    modes.when_game_changes(lambda: on_main_thread(_after_game_change, modes, keyboard, cheat_sheet, toast))
 
     HyprlandEvents(active_window, on_layout_change=lambda: on_main_thread(keyboard.layout_changed)).start()
     app.focus_watcher = TextFocusWatcher(on_focus=lambda: _open_for_text_field(modes, active_window, keyboard),
@@ -51,14 +56,20 @@ def _start(app):
     app.control_socket = ControlSocket(CONTROL_SOCKET, {
         "osk": keyboard.toggle_pinned, "help": cheat_sheet.toggle,
         "game": modes.toggle_game, "auto": modes.toggle_auto_open})
-    Controller(device, modes, keyboard, cheat_sheet, active_window).start()
+    Controller(device, modes, keyboard, cheat_sheet, active_window,
+               on_connection=lambda up: on_main_thread(_announce_connection, toast, modes, up)).start()
     log("ds5 ready")
 
 
-def _after_game_change(modes, keyboard, cheat_sheet):
+def _after_game_change(modes, keyboard, cheat_sheet, toast):
     if modes.game:
         keyboard.hide("game mode")
     cheat_sheet.update()
+    toast.show(announcements.mode(modes.game))    # reads the state now: after a burst of toggles, the last one
+
+
+def _announce_connection(toast, modes, up):
+    toast.show(announcements.connected(modes.game) if up else announcements.lost())
 
 
 def _open_for_text_field(modes, active_window, keyboard):

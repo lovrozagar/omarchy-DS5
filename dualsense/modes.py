@@ -2,7 +2,7 @@
 import json
 import os
 
-from .system import log, notify
+from .system import log
 
 
 class Modes:
@@ -22,16 +22,12 @@ class Modes:
     def toggle_game(self):
         self.game = not self.game
         log("game mode", self.game)
-        notify("Game mode: controller released (L2 + PS to take it back)" if self.game
-               else "Desktop mode: the controller drives the PC")
         _tell(self._game_listeners)
 
     def toggle_auto_open(self):
         self.auto_open = not self.auto_open
         self._save_auto_open()
         log("keyboard auto", self.auto_open)
-        notify("Keyboard: AUTO (text fields + touchpad)" if self.auto_open
-               else "Keyboard: MANUAL (touchpad only)")
         _tell(self._auto_open_listeners)
 
     def _load_auto_open(self):

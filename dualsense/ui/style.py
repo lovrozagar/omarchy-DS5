@@ -52,6 +52,25 @@ window { background: transparent; }
 .hold { font-size: 9pt; font-weight: 700; color: #1b1b1b; background: #ffcc66; border-radius: 6px; padding: 1px 7px; }
 .val { font-size: 11.5pt; color: #e4e4e4; }
 
+/* toast: top-right popover for mode changes. The lit state takes the mode's colour. */
+.toast { padding: 14px 16px 12px 16px; min-width: 260px; animation: toast-in 140ms ease-out; }
+@keyframes toast-in { from { opacity: 0; } to { opacity: 1; } }
+.toastlabel { font-size: 8.5pt; font-weight: 800; letter-spacing: 1.5px; color: #6d727b; }
+.toasthead { font-size: 15pt; font-weight: 800; color: #f2f2f2; }
+.toasthint { font-size: 10pt; color: #8a8f98; }
+.switch { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 3px; }
+.opt { padding: 6px 14px; border-radius: 8px; font-size: 12pt; font-weight: 700; color: #6d727b; }
+.opt.on { color: #141416; }
+.toast.desktop .opt.on { background: #4fe0a8; }
+.toast.game .opt.on { background: #ff7b7b; }
+.toast.keyboard .opt.on { background: #ffcc66; }
+.countdown, .countdown trough { min-height: 3px; padding: 0; margin: 0; }
+.countdown trough { background: rgba(255,255,255,0.06); border: none; border-radius: 2px; }
+.countdown progress { min-height: 3px; border: none; border-radius: 2px; background: #8a8f98; }
+.toast.desktop .countdown progress { background: #4fe0a8; }
+.toast.game .countdown progress { background: #ff7b7b; }
+.toast.keyboard .countdown progress { background: #ffcc66; }
+
 /* controller buttons drawn as keycaps: badges, legend, cheat sheet */
 .gl { font-family: monospace; font-size: 10.5pt; font-weight: 700; border-radius: 6px; padding: 1px 7px; min-width: 18px; }
 .gl, .badge { background: linear-gradient(to bottom, rgba(255,255,255,0.20), rgba(255,255,255,0.09));

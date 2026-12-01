@@ -12,10 +12,12 @@ class KeyboardHeader:
     def __init__(self, on_mode_clicked):
         self.widget = styled(Gtk.Box(spacing=8), "oskhead")
         self._legend = _legend()
-        self._app_note = text(APP_LIST_NOTE, "appnote", xalign=0, hexpand=True, wrap=True, visible=False)
-        hints = Gtk.Box(hexpand=True)
-        hints.append(self._legend)
-        hints.append(self._app_note)
+        self._app_note = text(APP_LIST_NOTE, "appnote", xalign=0, hexpand=True, wrap=True)
+        # A stack is as tall as its tallest page, so swapping legend <-> note never moves the keys below.
+        self._hints = Gtk.Stack(hexpand=True, vhomogeneous=True, hhomogeneous=True,
+                                transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=120)
+        self._hints.add_child(self._legend)
+        self._hints.add_child(self._app_note)
 
         self._pin = text("PIN", "chip", "pinned",
                          tooltip_text="Pinned: opened by hand, stays open until you close it (○)")
@@ -26,7 +28,7 @@ class KeyboardHeader:
         for chip in (self._pin, self._mode, self._layout):
             chips.append(chip)
 
-        self.widget.append(hints)
+        self.widget.append(self._hints)
         self.widget.append(chips)
 
     def show_state(self, pinned, auto_open):
@@ -39,8 +41,7 @@ class KeyboardHeader:
              else "MANUAL: opens only by hand (touchpad).") + "  Click, or L2 + Options, to switch.")
 
     def show_app_list_note(self, on):
-        self._legend.set_visible(not on)
-        self._app_note.set_visible(on)
+        self._hints.set_visible_child(self._app_note if on else self._legend)
 
     def show_layout(self, short, full):
         self._layout.set_label(short)

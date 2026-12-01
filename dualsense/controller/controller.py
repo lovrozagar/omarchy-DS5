@@ -14,11 +14,13 @@ from .session import Session
 class Controller(threading.Thread):
     """Waits for the DualSense, grabs it, runs a Session until it disconnects, and repeats.
 
-    Game mode ungrabs it, so games see the raw controller; leaving game mode grabs it again."""
+    Game mode ungrabs it, so games see the raw controller; leaving game mode grabs it again.
+    on_connection(True / False) is called from this thread when the controller comes and goes."""
 
-    def __init__(self, device, modes, keyboard, cheat_sheet, active_window):
+    def __init__(self, device, modes, keyboard, cheat_sheet, active_window, on_connection):
         super().__init__(daemon=True, name="controller")
         self._device, self._modes, self._keyboard = device, modes, keyboard
+        self._on_connection = on_connection
         self._pad = PadState()
         self._held = HeldButtons(device)
         self._router = ButtonRouter(device, self._held, self._pad, modes, keyboard, cheat_sheet, active_window)
@@ -36,6 +38,7 @@ class Controller(threading.Thread):
         try:
             set_grabbed(self._inputs, not self._modes.game)
             log("controller", gamepad.path, "touchpad", touchpad.path if touchpad else None)
+            self._on_connection(True)
             self._pad.reset()
             Session(gamepad, touchpad, self._router, self._pad, self._motion, self._modes,
                     self._keyboard, self._device).run()
@@ -46,6 +49,7 @@ class Controller(threading.Thread):
         self._let_go()
         close_all(self._inputs)
         self._inputs = ()
+        self._on_connection(False)
 
     def _on_game_change(self):
         self._let_go()

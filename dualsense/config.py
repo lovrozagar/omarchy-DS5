@@ -35,7 +35,7 @@ NO_AUTO_OPEN = frozenset()      # window classes that never auto-open it, e.g. {
 
 # Names and paths
 PAD_NAME = os.environ.get("DS5_PAD_NAME", "DualSense Wireless Controller")   # tests drive a fake pad
-DEVICE_NAME = "ds5-desktop"     # the virtual keyboard + mouse (Hyprland: flat accel, us layout)
+DEVICE_NAME = os.environ.get("DS5_DEVICE_NAME", "ds5-desktop")   # virtual keyboard + mouse (Hyprland: flat accel, us layout)
 RUNTIME_DIR = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
 CONTROL_SOCKET = os.environ.get("DS5_SOCKET", os.path.join(RUNTIME_DIR, "ds5.sock"))
 SETTINGS_FILE = os.path.expanduser("~/.config/ds5/settings.json")

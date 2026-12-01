@@ -16,6 +16,7 @@ from dualsense.keyboard.layout import TOTAL_WIDTH, place_keys
 from dualsense.keyboard.typist import Typist
 from dualsense.keymap import CTRL, SHIFT, SUPER, char_codes, keys
 from dualsense.output import MotionAccumulator
+from dualsense.ui import announcements
 from tests.fakes import FakeDevice, FakeModes
 
 
@@ -247,3 +248,32 @@ class RouterTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AnnouncementsTest(unittest.TestCase):
+    def test_each_mode_says_how_to_switch_back(self):
+        self.assertEqual(announcements.mode(True).keys, "L2 + PS")
+        self.assertEqual(announcements.mode(False).keys, "L2 + PS")
+
+    def test_game_mode_stays_up_longer_and_is_coloured_differently(self):
+        game, desktop = announcements.mode(True), announcements.mode(False)
+        self.assertGreater(game.seconds, desktop.seconds)
+        self.assertNotEqual(game.kind, desktop.kind)
+
+    def test_the_switch_lights_the_current_state(self):
+        game, desktop = announcements.mode(True), announcements.mode(False)
+        self.assertEqual(game.options[game.current], "Game")
+        self.assertEqual(desktop.options[desktop.current], "Desktop")
+        manual = announcements.keyboard_auto(False)
+        self.assertEqual(manual.options[manual.current], "By hand only")
+
+    def test_reconnecting_shows_which_mode_the_controller_is_in(self):
+        for game in (True, False):
+            self.assertEqual(announcements.connected(game).current, announcements.mode(game).current)
+            self.assertIn("connected", announcements.connected(game).label)
+
+    def test_every_kind_has_a_style(self):
+        from dualsense.ui.toast import KINDS
+        events = [announcements.mode(True), announcements.mode(False), announcements.keyboard_auto(True),
+                  announcements.keyboard_auto(False), announcements.connected(True), announcements.lost()]
+        self.assertTrue({event.kind for event in events} <= set(KINDS))

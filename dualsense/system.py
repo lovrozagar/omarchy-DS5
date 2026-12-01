@@ -1,4 +1,4 @@
-"""Logging, notifications, child processes and the hop onto the GTK main thread."""
+"""Logging, child processes and the hop onto the GTK main thread."""
 import json
 import subprocess
 import time
@@ -8,10 +8,6 @@ from gi.repository import GLib
 
 def log(*parts):
     print(time.strftime("%H:%M:%S"), *parts, flush=True)
-
-
-def notify(message):
-    spawn("notify-send", "-a", "DualSense", "-t", "2500", message)
 
 
 def spawn(*argv):

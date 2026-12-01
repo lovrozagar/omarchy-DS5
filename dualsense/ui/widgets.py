@@ -3,6 +3,7 @@ from gi.repository import Gtk4LayerShell as LayerShell
 
 from .. import hyprland
 
+CORNER_GAP = 20          # cheat sheet and toast: same distance from the top and the right edge
 FACE_BUTTONS = {"✕": "g-x", "○": "g-ci", "△": "g-tri", "□": "g-sq"}     # PlayStation colours
 
 
