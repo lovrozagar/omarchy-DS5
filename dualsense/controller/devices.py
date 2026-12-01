@@ -1,8 +1,29 @@
+import time
 from contextlib import suppress
 
 import evdev
 
 from ..config import PAD_NAME
+
+
+TOUCHPAD_GRACE = 1.5            # seconds a reconnecting touchpad may trail its gamepad
+
+
+def wait_for_dualsense():
+    """(gamepad, touchpad) once the gamepad is there; the touchpad gets a moment to appear (it may be None)."""
+    while True:
+        gamepad, touchpad = find_dualsense()
+        if gamepad:
+            break
+        time.sleep(2)
+    deadline = time.monotonic() + TOUCHPAD_GRACE
+    while not touchpad and time.monotonic() < deadline:
+        time.sleep(0.25)
+        close_all([gamepad])
+        gamepad, touchpad = find_dualsense()
+        if not gamepad:
+            return wait_for_dualsense()
+    return gamepad, touchpad
 
 
 def find_dualsense():

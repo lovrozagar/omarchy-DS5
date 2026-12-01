@@ -5,7 +5,7 @@ import traceback
 from ..output import MotionAccumulator
 from ..system import log
 from .buttons import ButtonRouter
-from .devices import close_all, find_dualsense, set_grabbed
+from .devices import close_all, set_grabbed, wait_for_dualsense
 from .held import HeldButtons
 from .pad_state import PadState
 from .session import Session
@@ -28,12 +28,8 @@ class Controller(threading.Thread):
 
     def run(self):
         while True:
-            gamepad, touchpad = find_dualsense()
-            if gamepad:
-                self._serve(gamepad, touchpad)
-                time.sleep(1)
-            else:
-                time.sleep(2)
+            self._serve(*wait_for_dualsense())
+            time.sleep(1)
 
     def _serve(self, gamepad, touchpad):
         self._inputs = tuple(d for d in (gamepad, touchpad) if d)
