@@ -17,13 +17,14 @@ class Controller(threading.Thread):
     Game mode ungrabs it, so games see the raw controller; leaving game mode grabs it again.
     on_connection(True / False) is called from this thread when the controller comes and goes."""
 
-    def __init__(self, device, modes, keyboard, cheat_sheet, active_window, on_connection):
+    def __init__(self, device, modes, keyboard, cheat_sheet, active_window, lights, on_connection):
         super().__init__(daemon=True, name="controller")
         self._device, self._modes, self._keyboard = device, modes, keyboard
         self._on_connection = on_connection
         self._pad = PadState()
         self._held = HeldButtons(device)
-        self._router = ButtonRouter(device, self._held, self._pad, modes, keyboard, cheat_sheet, active_window)
+        self._router = ButtonRouter(device, self._held, self._pad, modes, keyboard, cheat_sheet, active_window,
+                                    lights)
         self._motion = MotionAccumulator(device)
         self._inputs = ()
         modes.when_game_changes(self._on_game_change)

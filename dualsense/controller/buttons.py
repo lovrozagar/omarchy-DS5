@@ -14,11 +14,12 @@ LEFT_CLICK = [ecodes.BTN_LEFT]
 
 
 class ButtonRouter:
-    def __init__(self, device, held, pad, modes, keyboard, cheat_sheet, active_window):
+    def __init__(self, device, held, pad, modes, keyboard, cheat_sheet, active_window, lights):
         self._device, self._held, self._pad, self._modes = device, held, pad, modes
         self._keyboard, self._cheat_sheet, self._active_window = keyboard, cheat_sheet, active_window
         self._commands = {Command.TOGGLE_CHEAT_SHEET: lambda: on_main_thread(cheat_sheet.toggle),
-                          Command.TOGGLE_AUTO_OPEN: lambda: on_main_thread(modes.toggle_auto_open)}
+                          Command.TOGGLE_AUTO_OPEN: lambda: on_main_thread(modes.toggle_auto_open),
+                          Command.TOGGLE_LIGHTS: lambda: on_main_thread(lights.toggle)}
 
     def handle(self, button, down):
         self._track_trigger(button, down)

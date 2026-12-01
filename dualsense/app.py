@@ -11,7 +11,7 @@ One process:
 Layers: desktop (sticks = cursor / scroll, hold L2 = functions), keyboard (while it is open the
 controller drives it), game mode (L2 + PS hands the controller to games and back).
 
-Control: ~/.local/bin/ds5 {start|stop|restart|status|log|osk|help|game|auto}
+Control: ~/.local/bin/ds5 {start|stop|restart|status|log|osk|help|game|auto|lights}
 """
 from gi.repository import Gio, Gtk
 
@@ -22,6 +22,7 @@ from .controller.controller import Controller
 from .focus import TextFocusWatcher
 from .hyprland import ActiveWindow, HyprlandEvents
 from .keyboard.window import OnScreenKeyboard
+from .lights import Lights
 from .modes import Modes
 from .output import VirtualDevice
 from .system import log, on_main_thread
@@ -45,9 +46,11 @@ def _start(app):
     keyboard = OnScreenKeyboard(app, device, modes, on_visibility_change=lambda: cheat_sheet.update())
     cheat_sheet = CheatSheet(app, modes, keyboard)
     toast = Toast(app)
+    lights = Lights()
 
     modes.when_auto_open_changes(keyboard.auto_open_changed)
     modes.when_auto_open_changes(lambda: toast.show(announcements.keyboard_auto(modes.auto_open)))  # main thread
+    lights.when_changed(lambda on: toast.show(announcements.lights(on)))                         # main thread
     modes.when_game_changes(lambda: on_main_thread(_after_game_change, modes, keyboard, cheat_sheet, toast))
 
     HyprlandEvents(active_window, on_layout_change=lambda: on_main_thread(keyboard.layout_changed)).start()
@@ -55,8 +58,8 @@ def _start(app):
                                          on_blur=lambda: _close_after_text_field(keyboard))
     app.control_socket = ControlSocket(CONTROL_SOCKET, {
         "osk": keyboard.toggle_pinned, "help": cheat_sheet.toggle,
-        "game": modes.toggle_game, "auto": modes.toggle_auto_open})
-    Controller(device, modes, keyboard, cheat_sheet, active_window,
+        "game": modes.toggle_game, "auto": modes.toggle_auto_open, "lights": lights.toggle})
+    Controller(device, modes, keyboard, cheat_sheet, active_window, lights,
                on_connection=lambda up: on_main_thread(_announce_connection, toast, modes, up)).start()
     log("ds5 ready")
 

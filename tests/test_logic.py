@@ -1,3 +1,4 @@
+import os
 import unittest
 from types import SimpleNamespace
 from unittest import mock
@@ -183,7 +184,8 @@ class RouterTest(unittest.TestCase):
         self.modes = FakeModes()
         self.keyboard = mock.Mock(visible=False, typing_mode=True)
         self.router = ButtonRouter(self.device, HeldButtons(self.device), self.pad, self.modes, self.keyboard,
-                                   cheat_sheet=mock.Mock(), active_window=SimpleNamespace(class_name=None))
+                                   cheat_sheet=mock.Mock(), active_window=SimpleNamespace(class_name=None),
+                                   lights=mock.Mock())
         patcher = mock.patch("dualsense.controller.buttons.on_main_thread")
         self.on_main = patcher.start()
         self.addCleanup(patcher.stop)
@@ -275,5 +277,55 @@ class AnnouncementsTest(unittest.TestCase):
     def test_every_kind_has_a_style(self):
         from dualsense.ui.toast import KINDS
         events = [announcements.mode(True), announcements.mode(False), announcements.keyboard_auto(True),
-                  announcements.keyboard_auto(False), announcements.connected(True), announcements.lost()]
+                  announcements.keyboard_auto(False), announcements.connected(True), announcements.lost(),
+                  announcements.lights(True), announcements.lights(False)]
         self.assertTrue({event.kind for event in events} <= set(KINDS))
+
+
+class LightsTest(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        from dualsense.lights import Lights
+        self.root = tempfile.mkdtemp()
+        self.addCleanup(__import__("shutil").rmtree, self.root)
+        self.make("input9:rgb:indicator", brightness="255", max_brightness="255", multi_intensity="0 0 128")
+        for n in range(1, 6):
+            self.make(f"input9:white:player-{n}", brightness="1" if n == 3 else "0", max_brightness="1")
+        self.lights = Lights(os.path.join(self.root, "*"))
+        self.changes = []
+        self.lights.when_changed(self.changes.append)
+
+    def make(self, name, **files):
+        os.makedirs(os.path.join(self.root, name))
+        for file, value in files.items():
+            with open(os.path.join(self.root, name, file), "w") as handle:
+                handle.write(value + "\n")
+
+    def read(self, name, file):
+        with open(os.path.join(self.root, name, file)) as handle:
+            return handle.read().strip()
+
+    def test_toggle_turns_everything_off_then_back_to_the_drivers_defaults(self):
+        self.lights.toggle()
+        self.assertFalse(self.lights.on)
+        self.assertEqual(self.read("input9:rgb:indicator", "multi_intensity"), "0 0 0")
+        self.lights.toggle()
+        self.assertEqual(self.read("input9:rgb:indicator", "brightness"), "255")
+        self.assertEqual(self.read("input9:rgb:indicator", "multi_intensity"), "0 0 128")
+        self.assertEqual([self.read(f"input9:white:player-{n}", "brightness") for n in range(1, 6)],
+                         ["0", "0", "1", "0", "0"])
+        self.assertEqual(self.changes, [False, True])
+
+    def test_no_controller_changes_nothing(self):
+        from dualsense.lights import Lights
+        lights = Lights(os.path.join(self.root, "missing*"))
+        lights.when_changed(self.changes.append)
+        lights.toggle()
+        self.assertEqual(self.changes, [])
+
+    def test_a_file_it_may_not_write_is_reported_not_raised(self):
+        os.chmod(os.path.join(self.root, "input9:rgb:indicator", "multi_intensity"), 0o444)
+        if os.access(os.path.join(self.root, "input9:rgb:indicator", "multi_intensity"), os.W_OK):
+            self.skipTest("running as root")
+        self.lights.toggle()
+        self.assertEqual(self.changes, [])

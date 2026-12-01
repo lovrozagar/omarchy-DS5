@@ -3,3 +3,5 @@
 KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
 # Read the DualSense touchpad (the gamepad itself is already a joystick, which systemd hands to the user).
 SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="*DualSense Wireless Controller Touchpad", TAG+="uaccess"
+# Let the user switch the DualSense lightbar and player dots (ds5 lights, L2 + Create).
+ACTION=="bind", SUBSYSTEM=="hid", DRIVER=="playstation", RUN+="/bin/sh -c 'chmod 0666 /sys%p/leds/*/brightness /sys%p/leds/*:rgb:*/multi_intensity'"

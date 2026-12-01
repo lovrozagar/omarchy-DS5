@@ -1,11 +1,13 @@
 #!/bin/sh
 # ds5: all-in-one DualSense desktop control (~/.local/share/ds5/ds5.py, user service ds5.service)
-# usage: ds5 start|stop|restart|status|log | osk (toggle keyboard) | help (toggle cheat sheet) | game (toggle game mode) | auto (keyboard: auto + manual <-> manual only)
+# usage: ds5 start|stop|restart|status|log | osk (toggle keyboard) | help (toggle cheat sheet) | game (toggle game mode) | auto (keyboard: auto + manual <-> manual only) | lights (controller lights on / off)
 SOCK=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ds5.sock
 send() { /usr/bin/python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);s.sendto(sys.argv[1].encode(),sys.argv[2])" "$1" "$SOCK"; }
 case "${1:-status}" in
   start|stop|restart|status) exec systemctl --user "$1" ds5.service ;;
   log) exec journalctl --user -u ds5.service -n 50 -f ;;
   osk|help|game|auto) send "$1" ;;
-  *) echo "usage: ds5 start|stop|restart|status|log|osk|help|game|auto" >&2; exit 2 ;;
+  lights) if systemctl --user is-active -q ds5.service; then send lights      # with a toast
+          else cd "$HOME/.local/share/ds5" && exec /usr/bin/python3 -m dualsense.lights; fi ;;
+  *) echo "usage: ds5 start|stop|restart|status|log|osk|help|game|auto|lights" >&2; exit 2 ;;
 esac

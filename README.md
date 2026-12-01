@@ -2,7 +2,8 @@
 
 Use a PS5 DualSense controller as the mouse and keyboard on a Hyprland desktop (built on [Omarchy](https://omarchy.org)).
 Control it from the couch: cursor, scroll, window and workspace shortcuts, a full on-screen keyboard, a cheat sheet you
-can pull up at any time, and one button combo that hands the controller to a game and takes it back.
+can pull up at any time, one button combo that hands the controller to a game and takes it back, and the controller's
+lights off if you want them dark.
 
 ![On-screen keyboard over YouTube](docs/keyboard.webp)
 
@@ -14,7 +15,8 @@ can pull up at any time, and one button combo that hands the controller to a gam
 | [On-screen keyboard](#on-screen-keyboard) | Layouts, opening it, picking suggestions |
 | [Cheat sheet](#cheat-sheet) | The built-in reference and how to read it |
 | [Game mode and toasts](#game-mode-and-toasts) | Giving the controller to games, the popups that say what changed |
-| [Commands](#commands) | `ds5 start \| stop \| osk \| help \| game \| auto ...` |
+| [Controller lights](#controller-lights) | Lightbar and player dots off at connect, on / off switch |
+| [Commands](#commands) | `ds5 start \| stop \| osk \| help \| game \| auto \| lights ...` |
 | [Configuration](#configuration) | Settings file, tuning knobs, environment variables, Hyprland device line |
 | [Development](#development) | Code map, unit and end-to-end tests |
 | [Uninstall](#uninstall) | Remove everything |
@@ -27,6 +29,8 @@ can pull up at any time, and one button combo that hands the controller to a gam
   symbols layer, caps lock, and lets you pick the app's own suggestions without leaving it.
 - **Cheat sheet**: every control on one screen. The box that applies right now is highlighted.
 - **Game mode**: L2 + PS releases the raw controller to games (Steam, emulators) and takes it back.
+- **Lights**: the lightbar and player dots can stay dark from the moment the controller connects (no blue glow at
+  night), and L2 + Create switches them.
 - **Toasts**: a small top-right popup confirms every switch. It shows above fullscreen games, lets clicks through and
   never takes focus.
 - Runs as your user (no root daemon) as a systemd user service. Reconnects by itself over USB or Bluetooth.
@@ -47,16 +51,21 @@ git clone https://github.com/lovrozagar/omarchy-DS5 ~/.local/share/ds5
 ```
 
 `install.sh` checks the packages, installs the `ds5` command (`~/.local/bin`), the user service and a udev rule
-(`/etc/udev/rules.d/70-ds5.rules`; it asks for sudo). The rule gives your session `/dev/uinput` and the DualSense
-touchpad. Then it asks:
+(`/etc/udev/rules.d/70-ds5.rules`; it asks for sudo). The rule gives your session `/dev/uinput`, the DualSense
+touchpad and its lights. Then it asks two questions:
 
 ```
+Turn the controller lights off when it connects? [y/N]
 Start ds5 at every login? [y/N]
 ```
 
-Yes enables the service. No leaves it off, and you start it with `ds5 start` (or a bar button) when you pick up the
-controller. To answer without the prompt, run `install.sh --autostart` or `install.sh --no-autostart`. Run it again
-any time to change the answer.
+- Lights: yes installs a second rule that switches the lightbar and player dots off as soon as the controller connects
+  (see [Controller lights](#controller-lights)).
+- Login: yes enables the service. No leaves it off, and you start it with `ds5 start` (or a bar button) when you pick
+  up the controller.
+
+To answer without the prompts, pass `--lights-off` / `--lights-on` and `--autostart` / `--no-autostart`. Run it
+again any time to change your answers.
 
 Add the virtual device to your Hyprland config, so the cursor speed is exactly what ds5 sends and keys type as US
 layout whatever your keyboard layout is:
@@ -116,6 +125,7 @@ In mpv: △ play / pause, □ `j` (subtitles), ○ `q` (quit), L1 / R1 previous 
 | □ | Search box | Ctrl + K |
 | ○ | Theater mode | t |
 | Options | Keyboard: opens by itself ↔ by hand only | |
+| Create | Controller lights on / off | |
 | PS | Game mode on / off | |
 
 ### Keyboard open
@@ -183,7 +193,17 @@ bar at the bottom counts down). Pressing the combo many times in a row updates t
 
 | | |
 |---|---|
-| ![All toasts](docs/toasts.webp) | Controller: Desktop ↔ Game (L2 + PS)<br>Keyboard opens: In text fields ↔ By hand only (L2 + Options)<br>Controller connected: shown when the controller comes back, with the current mode<br>Disconnected: the controller went away (unplugged, Bluetooth off, battery) |
+| ![All toasts](docs/toasts.webp) | Controller: Desktop ↔ Game (L2 + PS)<br>Keyboard opens: In text fields ↔ By hand only (L2 + Options)<br>Controller lights: On ↔ Off (L2 + Create)<br>Controller connected: shown when the controller comes back, with the current mode<br>Disconnected: the controller went away (unplugged, Bluetooth off, battery) |
+
+## Controller lights
+
+The kernel driver lights the bar blue and one player dot as soon as the controller connects, even before ds5 runs. If
+you answered yes to the lights question, a udev rule (`71-ds5-lights-off.rules`) switches them off right after that,
+so they never stay on. It works over USB and Bluetooth, whether ds5 is running or not.
+
+**L2 + Create** or `ds5 lights` switches them on or off. With ds5 running a toast confirms it. Without ds5, `ds5
+lights` still works. "On" restores the driver's defaults: blue bar, middle dot. In game mode, games and Steam may set
+their own colours. The next connect turns the lights off again.
 
 ## Commands
 
@@ -195,6 +215,7 @@ bar at the bottom counts down). Pressing the combo many times in a row updates t
 | `ds5 help` | Toggle the cheat sheet |
 | `ds5 game` | Toggle game mode |
 | `ds5 auto` | Toggle whether the keyboard opens by itself |
+| `ds5 lights` | Controller lights on / off (works without the service too) |
 
 Bind them to keys, or to a bar button. In Omarchy's shell, a command widget like this toggles the service:
 
@@ -207,6 +228,7 @@ Bind them to keys, or to a bar button. In Omarchy's shell, a command widget like
 
 | Where | What |
 |---|---|
+| `/etc/udev/rules.d/71-ds5-lights-off.rules` | Present: lights off at connect. `install.sh --lights-on` removes it |
 | `~/.config/ds5/settings.json` | `{"auto": true}`: keyboard opens by itself on text fields. Written when you toggle it |
 | `dualsense/config.py` | Cursor and scroll speed and curves, R2 boost, dead zone, touchpad gain and acceleration, D-pad repeat, `NO_AUTO_OPEN` (window classes that never auto-open the keyboard), `INVERT_SCROLL` |
 | `dualsense/bindings.py` | What every button sends, per layer |
@@ -245,6 +267,6 @@ example `sudo setfacl -m u:$USER:rw "$1"`), because uinput-made nodes get no sea
 ```sh
 systemctl --user disable --now ds5
 rm ~/.local/bin/ds5 ~/.config/systemd/user/ds5.service
-sudo rm /etc/udev/rules.d/70-ds5.rules
+sudo rm -f /etc/udev/rules.d/70-ds5.rules /etc/udev/rules.d/71-ds5-lights-off.rules
 rm -rf ~/.local/share/ds5 ~/.config/ds5
 ```

@@ -18,6 +18,7 @@ TRIGGERS = ("L2", "R2")
 class Command(Enum):
     TOGGLE_CHEAT_SHEET = "cheat sheet"
     TOGGLE_AUTO_OPEN = "keyboard auto-open"
+    TOGGLE_LIGHTS = "controller lights"
 
 
 # Desktop layer. ✕ is not here: it clicks after the left stick moved, presses Enter after the D-pad.
@@ -40,6 +41,7 @@ FUNCTIONS = {           # desktop, L2 held (L2 + PS = game mode works in every l
     "RIGHT": Command.TOGGLE_CHEAT_SHEET, "OPTIONS": Command.TOGGLE_AUTO_OPEN,
     "NORTH": FULLSCREEN_VIDEO, "WEST": SEARCH_BOX,
     "EAST": keys("T"),          # YouTube theater mode
+    "CREATE": Command.TOGGLE_LIGHTS,
 }
 
 # Keyboard layer: plain keys. ✕, R2, ○, L3 and R3 act on the keyboard itself (see controller/buttons.py).

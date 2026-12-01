@@ -27,7 +27,8 @@ RIGHT_COLUMN = [
     Section("l2", "Functions", "hold L2", [
         ("L1 / R1", "Previous / next workspace"), ("↑ / ↓", "Volume up / down"), ("←", "Mute"),
         ("→", "Show / hide this sheet"), ("△", "f · fullscreen video"), ("□", "Ctrl+K · search box"),
-        ("○", "t · theater mode"), ("Options", "Keyboard: auto ↔ manual"), ("PS", "Game mode")]),
+        ("○", "t · theater mode"), ("Options", "Keyboard: auto ↔ manual"), ("Create", "Controller lights on / off"),
+        ("PS", "Game mode")]),
     Section("osk", "Keyboard", "while open", [
         ("Touchpad", "Press: open / close the keyboard"), ("D-pad RS", "Move between keys"),
         ("✕", "Type key (hold repeats)"), ("□ / △", "Backspace / space"), ("R2", "Tap: Enter"),

@@ -64,12 +64,14 @@ window { background: transparent; }
 .toast.desktop .opt.on { background: #4fe0a8; }
 .toast.game .opt.on { background: #ff7b7b; }
 .toast.keyboard .opt.on { background: #ffcc66; }
+.toast.lights .opt.on { background: #9db4ff; }
 .countdown, .countdown trough { min-height: 3px; padding: 0; margin: 0; }
 .countdown trough { background: rgba(255,255,255,0.06); border: none; border-radius: 2px; }
 .countdown progress { min-height: 3px; border: none; border-radius: 2px; background: #8a8f98; }
 .toast.desktop .countdown progress { background: #4fe0a8; }
 .toast.game .countdown progress { background: #ff7b7b; }
 .toast.keyboard .countdown progress { background: #ffcc66; }
+.toast.lights .countdown progress { background: #9db4ff; }
 
 /* controller buttons drawn as keycaps: badges, legend, cheat sheet */
 .gl { font-family: monospace; font-size: 10.5pt; font-weight: 700; border-radius: 6px; padding: 1px 7px; min-width: 18px; }

@@ -25,6 +25,10 @@ def keyboard_auto(auto_open):
                         keys="L2 + Opt", hint="to switch")
 
 
+def lights(on):
+    return Announcement("Controller lights", "lights", ("On", "Off"), int(not on), keys="L2 + Create", hint="to switch")
+
+
 def connected(game):
     return mode(game)._replace(label="Controller connected")
 

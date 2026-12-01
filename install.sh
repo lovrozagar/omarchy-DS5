@@ -1,6 +1,7 @@
 #!/bin/sh
 # Installs ds5 from this checkout: the `ds5` command, the user service and the udev rule.
-# Asks whether ds5 should start at every login. --autostart / --no-autostart answer without asking.
+# Asks whether the controller lights go off when it connects, and whether ds5 starts at every login.
+# --lights-off / --lights-on and --autostart / --no-autostart answer without asking.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 home_dir="$HOME/.local/share/ds5"
@@ -33,20 +34,41 @@ sudo udevadm control --reload
 sudo udevadm trigger --subsystem-match=misc --sysname-match=uinput
 systemctl --user daemon-reload
 
-case "${1:-}" in
-    --autostart) answer=y ;;
-    --no-autostart) answer=n ;;
-    *)
-        if [ -t 0 ]; then
-            printf "Start ds5 at every login? [y/N] "
-            read -r answer
-        else
-            answer=n
-        fi ;;
+autostart="" lights=""
+for arg in "$@"; do
+    case "$arg" in
+        --autostart) autostart=y ;;
+        --no-autostart) autostart=n ;;
+        --lights-off) lights=n ;;
+        --lights-on) lights=y ;;
+        *) echo "usage: install.sh [--autostart | --no-autostart] [--lights-off | --lights-on]" >&2; exit 2 ;;
+    esac
+done
+
+ask() {     # ask <question>: y or n; n when there is nobody to ask
+    if [ -t 0 ]; then
+        printf "%s [y/N] " "$1" >&2
+        read -r reply
+        case "$reply" in [yY]*) echo y ;; *) echo n ;; esac
+    else
+        echo n
+    fi
+}
+
+[ -n "$lights" ] || { [ "$(ask "Turn the controller lights off when it connects?")" = y ] && lights=n || lights=y; }
+if [ "$lights" = n ]; then
+    sudo install -Dm644 "$here/system/71-ds5-lights-off.rules" /etc/udev/rules.d/71-ds5-lights-off.rules
+else
+    sudo rm -f /etc/udev/rules.d/71-ds5-lights-off.rules
+fi
+sudo udevadm control --reload
+sudo udevadm trigger --action=bind --subsystem-match=hid --attr-match=driver=playstation 2>/dev/null || true
+
+[ -n "$autostart" ] || autostart=$(ask "Start ds5 at every login?")
+case "$autostart" in
+    y) systemctl --user enable --now ds5
+       echo "ds5 is running and starts at every login." ;;
+    *) systemctl --user disable ds5 2>/dev/null || true
+       echo "Installed. ds5 does not start at login: run 'ds5 start' (or 'ds5 stop') when you want it." ;;
 esac
-case "$answer" in
-    [yY]*) systemctl --user enable --now ds5
-           echo "ds5 is running and starts at every login." ;;
-    *)     systemctl --user disable ds5 2>/dev/null || true
-           echo "Installed. ds5 does not start at login: run 'ds5 start' (or 'ds5 stop') when you want it." ;;
-esac
+[ "$lights" = n ] && echo "Controller lights: off when it connects. 'ds5 lights' switches them." || true
