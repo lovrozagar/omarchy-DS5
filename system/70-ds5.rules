@@ -1,0 +1,5 @@
+# ds5 (~/.local/share/ds5): what the logged-in user needs, without root or the input group.
+# Create the virtual mouse + keyboard (ds5-desktop). static_node: /dev/uinput exists from boot.
+KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
+# Read the DualSense touchpad (the gamepad itself is already a joystick, which systemd hands to the user).
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="*DualSense Wireless Controller Touchpad", TAG+="uaccess"

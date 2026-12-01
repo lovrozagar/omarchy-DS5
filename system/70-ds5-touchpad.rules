@@ -1,2 +1,0 @@
-# ds5 (~/.local/share/ds5): let the logged-in user read the DualSense touchpad press (on-screen keyboard toggle).
-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="*DualSense Wireless Controller Touchpad", TAG+="uaccess"
