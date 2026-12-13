@@ -23,6 +23,14 @@ def command_json(*argv, timeout=1):
         return None
 
 
+def after(seconds, function):
+    """Calls function on the main thread, seconds from now."""
+    def call():
+        function()
+        return GLib.SOURCE_REMOVE
+    GLib.timeout_add(int(seconds * 1000), call)
+
+
 def on_main_thread(function, *args):
     """GTK may only be touched from the main loop: queue the call there."""
     def call():

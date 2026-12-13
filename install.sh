@@ -1,7 +1,8 @@
 #!/bin/sh
 # Installs ds5 from this checkout: the `ds5` command, the user service and the udev rule.
 # Asks whether the controller lights go off when it connects, and whether ds5 starts at every login.
-# --lights-off / --lights-on and --autostart / --no-autostart answer without asking.
+# Optional: the controller mic (ds5 mic setup, which asks before each change).
+# Each question has flags that answer it: see the usage line.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 home_dir="$HOME/.local/share/ds5"
@@ -17,6 +18,10 @@ missing=""
 import gi
 gi.require_version('Gtk', '4.0'); gi.require_version('Gtk4LayerShell', '1.0'); gi.require_version('Adw', '1')
 from gi.repository import Adw, Gtk, Gtk4LayerShell" 2>/dev/null || missing="$missing python-gobject gtk4 gtk4-layer-shell libadwaita"
+/usr/bin/python3 -c "
+import gi
+gi.require_version('Atspi', '2.0')
+from gi.repository import Atspi" 2>/dev/null || missing="$missing at-spi2-core"
 command -v wtype >/dev/null || missing="$missing wtype"
 command -v hyprctl >/dev/null || echo "Note: hyprctl not found. ds5 is built for Hyprland." >&2
 command -v fcitx5 >/dev/null || echo "Note: no fcitx5, so the keyboard will not open by itself on text fields." >&2
@@ -32,16 +37,19 @@ sudo install -Dm644 "$here/system/70-ds5.rules" /etc/udev/rules.d/70-ds5.rules
 sudo rm -f /etc/udev/rules.d/70-ds5-touchpad.rules          # its old name
 sudo udevadm control --reload
 sudo udevadm trigger --subsystem-match=misc --sysname-match=uinput
+sudo udevadm trigger --subsystem-match=sound --sysname-match="card*"
 systemctl --user daemon-reload
 
-autostart="" lights=""
+autostart="" lights="" mic=""
 for arg in "$@"; do
     case "$arg" in
         --autostart) autostart=y ;;
         --no-autostart) autostart=n ;;
         --lights-off) lights=n ;;
         --lights-on) lights=y ;;
-        *) echo "usage: install.sh [--autostart | --no-autostart] [--lights-off | --lights-on]" >&2; exit 2 ;;
+        --mic) mic=y ;;
+        --no-mic) mic=n ;;
+        *) echo "usage: install.sh [--autostart | --no-autostart] [--lights-off | --lights-on] [--mic | --no-mic]" >&2; exit 2 ;;
     esac
 done
 
@@ -63,6 +71,9 @@ else
 fi
 sudo udevadm control --reload
 sudo udevadm trigger --action=bind --subsystem-match=hid --attr-match=driver=playstation 2>/dev/null || true
+
+[ -n "$mic" ] || mic=$(ask "Set up the controller mic (noise removal, volume, mic buttons on web pages)?")
+if [ "$mic" = y ]; then "$HOME/.local/bin/ds5" mic setup || echo "Some mic steps did not work: see above, then run 'ds5 mic setup' again." >&2; fi
 
 [ -n "$autostart" ] || autostart=$(ask "Start ds5 at every login?")
 case "$autostart" in

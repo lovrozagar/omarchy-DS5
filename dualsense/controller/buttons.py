@@ -1,6 +1,6 @@
 """Button presses -> keys, mouse buttons and UI actions, by layer.
 
-Layers, checked in order: L2 + PS (game mode on / off, works everywhere), game mode (nothing else),
+Layers, checked in order: L2 + PS (next mode, works everywhere), the game modes (nothing else),
 the on-screen keyboard while it is open, and the desktop."""
 from evdev import ecodes
 
@@ -14,7 +14,8 @@ LEFT_CLICK = [ecodes.BTN_LEFT]
 
 
 class ButtonRouter:
-    def __init__(self, device, held, pad, modes, keyboard, cheat_sheet, active_window, lights):
+    def __init__(self, device, held, pad, modes, keyboard, cheat_sheet, active_window, lights, mic):
+        self._mic = mic
         self._device, self._held, self._pad, self._modes = device, held, pad, modes
         self._keyboard, self._cheat_sheet, self._active_window = keyboard, cheat_sheet, active_window
         self._commands = {Command.TOGGLE_CHEAT_SHEET: lambda: on_main_thread(cheat_sheet.toggle),
@@ -22,17 +23,27 @@ class ButtonRouter:
                           Command.TOGGLE_LIGHTS: lambda: on_main_thread(lights.toggle)}
 
     def handle(self, button, down):
+        """True if this was the press that selects the next mode: no game should see that one."""
         self._track_trigger(button, down)
         if not down:
             self._held.release(button)
         elif self._pad.l2 and button == "PS":
-            self._modes.toggle_game()
+            self._modes.select_next()
+            return True
         elif self._modes.game:
             pass
         elif self._keyboard.visible:
             self._keyboard_press(button)
         else:
             self._desktop_press(button)
+        return False
+
+    def touchpad_pressed(self):
+        """L2 held: talk. Otherwise the on-screen keyboard."""
+        if self._pad.l2:
+            self._mic.toggle()
+        else:
+            on_main_thread(self._keyboard.toggle_pinned)
 
     def _track_trigger(self, button, down):
         if button == "L2":
@@ -51,6 +62,8 @@ class ButtonRouter:
             return
         if self._pad.l2 and button in FUNCTIONS:
             self._run(button, FUNCTIONS[button])
+        elif self._pad.l2 and button != "CROSS":
+            pass                    # no function on L2: a slip must not close a window or click
         elif button == "CROSS":
             self._held.hold_keys(button, LEFT_CLICK if self._pad.cross_clicks else ENTER)
         else:

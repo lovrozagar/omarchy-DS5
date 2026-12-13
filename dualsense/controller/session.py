@@ -14,11 +14,11 @@ from .touchpad import Touchpad
 
 
 class Session:
-    def __init__(self, gamepad, touchpad, router, pad, motion, modes, keyboard, device):
-        self._gamepad, self._router, self._pad = gamepad, router, pad
+    def __init__(self, gamepad, touchpad, router, pad, motion, modes, keyboard, device, xbox):
+        self._gamepad, self._router, self._pad, self._xbox = gamepad, router, pad, xbox
         self._motion, self._modes, self._keyboard, self._device = motion, modes, keyboard, device
         self._inputs = {source.fd: source for source in (gamepad, touchpad) if source}
-        self._touchpad = Touchpad(motion, modes, on_press=lambda: on_main_thread(keyboard.toggle_pinned))
+        self._touchpad = Touchpad(motion, modes, on_press=router.touchpad_pressed)
         self._sticks = Sticks()
         self._hat = {ecodes.ABS_HAT0X: 0, ecodes.ABS_HAT0Y: 0}
         self._dpad_repeat = DpadRepeat()
@@ -39,22 +39,28 @@ class Session:
     def _read(self, device):
         for event in device.read():
             if device is self._gamepad:
-                self._on_gamepad_event(event)
+                self._dispatch(event)
             else:
                 self._touchpad.handle(event)
 
+    def _dispatch(self, event):
+        if not self._on_gamepad_event(event):
+            self._xbox.forward(event)
+
     def _on_gamepad_event(self, event):
+        """True if the event is not for games."""
         if event.type == ecodes.EV_ABS and self._sticks.handles(event.code):
             self._sticks.set(event.code, event.value)
         elif event.type == ecodes.EV_ABS and event.code in self._hat:
             self._on_dpad(event.code, event.value)
         elif event.type == ecodes.EV_KEY and event.code in BUTTONS and event.value in (0, 1):
-            self._on_button(BUTTONS[event.code], event.value == 1)
+            return self._on_button(BUTTONS[event.code], event.value == 1)
+        return False
 
     def _on_button(self, button, down):
         if button == "L2" and down:
             self._dpad_repeat.stop()        # L2 takes the D-pad over
-        self._router.handle(button, down)
+        return self._router.handle(button, down)
 
     def _on_dpad(self, axis, value):
         """The D-pad reports an axis, the router wants a release of the old direction and a press of the new."""

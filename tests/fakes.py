@@ -33,7 +33,7 @@ class FakeDevice:
 
 class FakeModes(SimpleNamespace):
     def __init__(self):
-        super().__init__(game=False, auto_open=True, game_toggles=0)
+        super().__init__(game=False, auto_open=True, next_presses=0)
 
-    def toggle_game(self):
-        self.game_toggles += 1
+    def select_next(self):
+        self.next_presses += 1

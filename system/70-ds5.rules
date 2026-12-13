@@ -5,3 +5,5 @@ KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinpu
 SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="*DualSense Wireless Controller Touchpad", TAG+="uaccess"
 # Let the user switch the DualSense lightbar and player dots (ds5 lights, L2 + Create).
 ACTION=="bind", SUBSYSTEM=="hid", DRIVER=="playstation", RUN+="/bin/sh -c 'chmod 0666 /sys%p/leds/*/brightness /sys%p/leds/*:rgb:*/multi_intensity'"
+# The controller's sound card (DualSense, DualSense Edge), as a device ds5-mic.service can follow.
+SUBSYSTEM=="sound", KERNEL=="card*", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="0ce6|0df2", TAG+="systemd", ENV{SYSTEMD_ALIAS}+="/dev/ds5-mic"

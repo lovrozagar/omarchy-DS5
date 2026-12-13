@@ -11,12 +11,14 @@ lights off if you want them dark.
 |---|---|
 | [Features](#features) | What it does |
 | [Install](#install) | Packages, `install.sh`, start at login or not |
-| [Controls](#controls) | Every button, per layer: desktop, L2, keyboard, game mode |
+| [Controls](#controls) | Every button, per layer: desktop, L2, keyboard, game modes |
 | [On-screen keyboard](#on-screen-keyboard) | Layouts, opening it, picking suggestions |
 | [Cheat sheet](#cheat-sheet) | The built-in reference and how to read it |
-| [Game mode and toasts](#game-mode-and-toasts) | Giving the controller to games, the popups that say what changed |
+| [Game modes and toasts](#game-modes-and-toasts) | Giving the controller to games, the popups that say what changed |
+| [Xbox mode](#xbox-mode) | For games that don't know the PS5 controller |
 | [Controller lights](#controller-lights) | Lightbar and player dots off at connect, on / off switch |
-| [Commands](#commands) | `ds5 start \| stop \| osk \| help \| game \| auto \| lights ...` |
+| [Microphone](#microphone) | Talk with one combo, cleaned-up controller mic |
+| [Commands](#commands) | `ds5 start \| stop \| osk \| help \| desktop \| game \| xbox \| run \| auto \| lights \| mic ...` |
 | [Configuration](#configuration) | Settings file, tuning knobs, environment variables, Hyprland device line |
 | [Development](#development) | Code map, unit and end-to-end tests |
 | [Uninstall](#uninstall) | Remove everything |
@@ -28,9 +30,11 @@ lights off if you want them dark.
 - **On-screen keyboard**: opens by itself on any text field (through fcitx5), or by pressing the touchpad. It has a
   symbols layer, caps lock, and lets you pick the app's own suggestions without leaving it.
 - **Cheat sheet**: every control on one screen. The box that applies right now is highlighted.
-- **Game mode**: L2 + PS releases the raw controller to games (Steam, emulators) and takes it back.
+- **Game modes**: L2 + PS gives the controller to games (Steam, emulators) and takes it back.
+- **Xbox mode**: games that don't know the DualSense see an Xbox 360 controller instead, with vibration.
 - **Lights**: the lightbar and player dots can stay dark from the moment the controller connects (no blue glow at
   night), and L2 + Create switches them.
+- **Talk**: L2 + touchpad press presses the app's own microphone button, or dictates when there is none.
 - **Toasts**: a small top-right popup confirms every switch. It shows above fullscreen games, lets clicks through and
   never takes focus.
 - Runs as your user (no root daemon) as a systemd user service. Reconnects by itself over USB or Bluetooth.
@@ -40,7 +44,7 @@ lights off if you want them dark.
 Arch / Omarchy packages:
 
 ```sh
-sudo pacman -S --needed python-evdev python-cairo python-gobject gtk4 gtk4-layer-shell libadwaita wtype
+sudo pacman -S --needed python-evdev python-cairo python-gobject gtk4 gtk4-layer-shell libadwaita at-spi2-core wtype
 ```
 
 fcitx5 is optional: without it the keyboard only opens by hand. Omarchy already runs it.
@@ -52,19 +56,22 @@ git clone https://github.com/lovrozagar/omarchy-DS5 ~/.local/share/ds5
 
 `install.sh` checks the packages, installs the `ds5` command (`~/.local/bin`), the user service and a udev rule
 (`/etc/udev/rules.d/70-ds5.rules`; it asks for sudo). The rule gives your session `/dev/uinput`, the DualSense
-touchpad and its lights. Then it asks two questions:
+touchpad and its lights. Then it asks:
 
 ```
 Turn the controller lights off when it connects? [y/N]
+Set up the controller mic (noise removal, volume, mic buttons on web pages)? [y/N]
 Start ds5 at every login? [y/N]
 ```
 
 - Lights: yes installs a second rule that switches the lightbar and player dots off as soon as the controller connects
   (see [Controller lights](#controller-lights)).
+- Mic: yes runs `ds5 mic setup` (see [Microphone](#microphone)).
 - Login: yes enables the service. No leaves it off, and you start it with `ds5 start` (or a bar button) when you pick
   up the controller.
 
-To answer without the prompts, pass `--lights-off` / `--lights-on` and `--autostart` / `--no-autostart`. Run it
+To answer without the prompts, pass `--lights-off` / `--lights-on` and `--autostart` / `--no-autostart`,
+`--mic` / `--no-mic`. Run it
 again any time to change your answers.
 
 Add the virtual device to your Hyprland config, so the cursor speed is exactly what ds5 sends and keys type as US
@@ -126,7 +133,8 @@ In mpv: △ play / pause, □ `j` (subtitles), ○ `q` (quit), L1 / R1 previous 
 | ○ | Theater mode | t |
 | Options | Keyboard: opens by itself ↔ by hand only | |
 | Create | Controller lights on / off | |
-| PS | Game mode on / off | |
+| Touchpad press | Talk: the app's mic button, or dictation | |
+| PS | Next mode: desktop, PS5 game, Xbox game | |
 
 ### Keyboard open
 
@@ -148,6 +156,7 @@ In mpv: △ play / pause, □ `j` (subtitles), ○ `q` (quit), L1 / R1 previous 
 | L2 + → | Show / hide the cheat sheet |
 | L2 + Options | Clear the whole field |
 | L2 + △ / □ | f (fullscreen) / Ctrl + K (search) |
+| L2 + touchpad press | Talk |
 
 ## On-screen keyboard
 
@@ -182,21 +191,40 @@ Holding L2 moves the highlight to **Functions**:
 
 ![Cheat sheet with L2 held](docs/cheatsheet-l2.webp)
 
-## Game mode and toasts
+## Game modes and toasts
 
-**L2 + PS** hands the raw controller to games: ds5 stops reading it and lets go of it, so Steam and emulators see a
-normal DualSense. The only combo still watched is L2 + PS, which takes the controller back. The on-screen keyboard
-closes and stays closed in game mode.
+**L2 + PS** selects the next mode. `ds5 desktop`, `ds5 game` and `ds5 xbox` go straight to one.
 
-Every switch shows a toast in the top-right corner. It shows both states with the current one lit, and the combo that
-switches back. It sits above fullscreen games, clicks go through it, it never takes focus, and it closes by itself (the
+| Mode | Games see | |
+|---|---|---|
+| Desktop | Nothing | The controller is your mouse and keyboard |
+| PS5 game | The real controller | For Steam, emulators and games that know the DualSense |
+| Xbox game | An Xbox 360 controller | For games that don't: see [Xbox mode](#xbox-mode) |
+
+The switch happens half a second after the last press, so a game never sees the modes you press through. In both game
+modes the only combo still watched is L2 + PS, and the on-screen keyboard stays closed.
+
+Every switch shows a toast in the top-right corner. It shows all states with the current one lit, and the combo that
+switches. It sits above fullscreen games, clicks go through it, it never takes focus, and it closes by itself (the
 bar at the bottom counts down). Pressing the combo many times in a row updates the same toast. Toasts never stack.
 
 ![Game mode toast](docs/toast-game.webp)
 
 | | |
 |---|---|
-| ![All toasts](docs/toasts.webp) | Controller: Desktop ↔ Game (L2 + PS)<br>Keyboard opens: In text fields ↔ By hand only (L2 + Options)<br>Controller lights: On ↔ Off (L2 + Create)<br>Controller connected: shown when the controller comes back, with the current mode<br>Disconnected: the controller went away (unplugged, Bluetooth off, battery) |
+| ![All toasts](docs/toasts.webp) | Controller: Desktop → PS5 game → Xbox game (L2 + PS)<br>Keyboard opens: In text fields ↔ By hand only (L2 + Options)<br>Controller lights: On ↔ Off (L2 + Create)<br>Controller connected: shown when the controller comes back, with the current mode<br>Disconnected: the controller went away (unplugged, Bluetooth off, battery) |
+
+## Xbox mode
+
+Some (mostly older) games don't know the DualSense: no input, or the wrong buttons. In Xbox mode they see an Xbox 360
+controller instead. Vibration works. What an Xbox controller lacks is gone in that mode: the touchpad in games, adaptive
+triggers, and games show Xbox button pictures. So games that know the DualSense are better off in game mode.
+
+- **One game**: `ds5 run GAME [ARGS]`, for example in the game's launcher. Xbox mode is on while the game runs, then the
+  mode before comes back. If ds5 is off, it runs for that game only. The command has to run as long as the game does.
+- **By hand**: select **Xbox game** with L2 + PS, or run `ds5 xbox`.
+
+In a game started with `ds5 run`, L2 + PS goes to the desktop and back, and the game keeps its controller meanwhile. `ds5 run` also gives the game `libudev.so.0`, which old Unity games look for and current systems don't have.
 
 ## Controller lights
 
@@ -208,6 +236,43 @@ so they never stay on. It works over USB and Bluetooth, whether ds5 is running o
 lights` still works. "On" restores the driver's defaults: blue bar, middle dot. In game mode, games and Steam may set
 their own colours. The next connect turns the lights off again.
 
+## Microphone
+
+### Talk: L2 + touchpad press
+
+1. Looks for a microphone button in the window you are in and presses it. The cursor does not move. It goes by:
+   - the button's name in the code (`voice-search-button`, a `microphone` icon), the same in every language. Web pages,
+     Qt, GTK 4 and icon buttons in GTK 3 can have one.
+   - else its label, in the 80 languages Chrome is translated to. `tools/build_mic_words.py` makes the word list from
+     Chromium's translations (BSD-3-Clause), Unicode CLDR (Unicode-3.0) and Wikidata (CC0).
+2. No such button: starts dictating into the focused text field with [Voxtype](https://voxtype.io), if it is running.
+   Press L2 + touchpad press again to stop. Voxtype then types what you said.
+
+Finding buttons uses the desktop's accessibility tree, which ds5 switches on when it starts (until you log out). Web
+pages in Chrome and Chromium also need `ds5 mic buttons on`, then a full browser restart. It makes pages that change a
+lot slower: 7% on a page that only rebuilds buttons. Buttons with neither a telling label nor a telling name in the code can't be found. A site's permission
+prompt is yours to answer. In a call, the mic button may be the mute button.
+
+### Controller mic
+
+`ds5 mic setup` asks before each of these. Each one is optional and works without the others. The mic needs USB.
+
+| Command | Does | Needs |
+|---|---|---|
+| `ds5 mic filter on\|off` | Removes background noise and doubles the level. Apps that record from the controller get it by themselves | PipeWire, WirePlumber 0.5+, DeepFilterNet |
+| `ds5 mic gain 48` | The controller's own gain, 0 to 101, which no volume slider shows. ds5 sets it again on every connect | `amixer` |
+| `ds5 mic buttons on\|off` | Lets ds5 press mic buttons on web pages (a Chrome start flag) | Arch's Chrome / Chromium launcher |
+| `ds5 mic lock on\|off` | Stops Chrome, Chromium and Discord from moving the volume of **any** mic by themselves | PipeWire |
+| `ds5 mic status` | What is on, and what is missing | |
+| `ds5 mic remove` | Undoes all of the above. Packages stay | |
+
+DeepFilterNet is not part of this repo. On Arch, setup offers to install `deepfilternet-ladspa`. Elsewhere, put the
+`libdeep_filter_ladspa` file from [its releases](https://github.com/Rikorose/DeepFilterNet/releases) in `~/.ladspa`.
+Without it, apps get the plain microphone.
+
+Too quiet: raise the gain. Distorted when you are loud: lower it. Voice sounds choppy: turn off the noise suppression of
+the call app, or the filter.
+
 ## Commands
 
 | Command | Does |
@@ -216,8 +281,13 @@ their own colours. The next connect turns the lights off again.
 | `ds5 log` | Follow the log |
 | `ds5 osk` | Toggle the on-screen keyboard |
 | `ds5 help` | Toggle the cheat sheet |
-| `ds5 game` | Toggle game mode |
+| `ds5 desktop` / `game` / `xbox` | Go to that [mode](#game-modes-and-toasts) |
+| `ds5 next` | The next mode, like L2 + PS |
+| `ds5 mode` | Print the mode: `desktop`, `game`, `xbox` or `off` |
+| `ds5 run GAME [ARGS]` | Run a game in Xbox mode |
 | `ds5 auto` | Toggle whether the keyboard opens by itself |
+| `ds5 mic` | Talk: press the focused app's mic button, or dictate |
+| `ds5 mic setup \| status \| filter \| gain \| lock \| buttons \| remove` | Controller mic: see [Microphone](#microphone) |
 | `ds5 lights` | Controller lights on / off (works without the service too) |
 
 Bind them to keys, or to a bar button. In Omarchy's shell, a command widget like this toggles the service:
@@ -260,12 +330,13 @@ when it would not fit, and toasts are a fixed 360 × 165.
 
 Start reading at `dualsense/app.py`. The controller thread (`dualsense/controller/`) reads evdev and writes to one uinput
 device (`dualsense/output.py`). GTK4 + gtk4-layer-shell draws the keyboard, cheat sheet and toasts
-(`dualsense/keyboard/`, `dualsense/cheatsheet/`, `dualsense/ui/`). `dualsense/hyprland.py` follows the focused monitor and
+(`dualsense/keyboard/`, `dualsense/cheatsheet/`, `dualsense/ui/`). `dualsense/xbox/` is the virtual Xbox controller. `dualsense/hyprland.py` follows the focused monitor and
 window, and `dualsense/focus.py` watches fcitx5 for text fields.
 
 ```sh
 /usr/bin/python3 -m unittest discover -s tests -t .   # unit tests
 ds5 stop; /usr/bin/python3 -m tests.e2e <grant-script>; ds5 start   # end to end
+ds5 stop; /usr/bin/python3 -m tests.e2e_xbox; ds5 start             # Xbox mode, end to end
 ```
 
 The end-to-end test makes a fake DualSense through uinput and drives the real daemon with it. Its output device is
@@ -276,6 +347,7 @@ example `sudo setfacl -m u:$USER:rw "$1"`), because uinput-made nodes get no sea
 ## Uninstall
 
 ```sh
+ds5 mic remove
 systemctl --user disable --now ds5
 rm ~/.local/bin/ds5 ~/.config/systemd/user/ds5.service
 sudo rm -f /etc/udev/rules.d/70-ds5.rules /etc/udev/rules.d/71-ds5-lights-off.rules

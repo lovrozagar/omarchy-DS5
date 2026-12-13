@@ -1,6 +1,8 @@
 """What the cheat sheet says. A row is (controls, meaning); controls are space-separated keycaps."""
 from dataclasses import dataclass
 
+from ..modes import Mode
+
 
 @dataclass(frozen=True)
 class Section:
@@ -28,7 +30,8 @@ RIGHT_COLUMN = [
         ("L1 / R1", "Previous / next workspace"), ("↑ / ↓", "Volume up / down"), ("←", "Mute"),
         ("→", "Show / hide this sheet"), ("△", "f · fullscreen video"), ("□", "Ctrl+K · search box"),
         ("○", "t · theater mode"), ("Options", "Keyboard: auto ↔ manual"), ("Create", "Controller lights on / off"),
-        ("PS", "Game mode")]),
+        ("Touchpad", "Press · talk: app's mic button, or dictate"),
+        ("PS", "Next mode: desktop, PS5 game, Xbox game")]),
     Section("osk", "Keyboard", "while open", [
         ("Touchpad", "Press: open / close the keyboard"), ("D-pad RS", "Move between keys"),
         ("✕", "Type key (hold repeats)"), ("□ / △", "Backspace / space"), ("R2", "Tap: Enter"),
@@ -37,17 +40,17 @@ RIGHT_COLUMN = [
         ("Options", "Delete word"), ("L2 + Options", "Clear the whole field"),
         ("L2 + △ / □", "f (fullscreen) / Ctrl+K (search)"), ("R2", "Hold: mouse 3× faster (left stick)"),
         ("Create", "Tab"), ("○", "Close keyboard"), ("LS", "Mouse · ✕ clicks until D-pad")]),
-    Section("game", "Game mode", None, [
-        ("L2 + PS", "Give the controller to games / take it back")]),
+    Section("game", "Game modes", None, [
+        ("L2 + PS", "Next: Desktop → PS5 game → Xbox game")]),
 ]
 
 DESKTOP_SECTIONS = {"move", "click", "nav", "apps"}
 
 
-def current_layer(game, keyboard_open, l2_held):
+def current_layer(mode, keyboard_open, l2_held):
     """(sections to highlight, mode pill label, mode pill css class)."""
-    if game:
-        return {"game"}, "GAME MODE", "game"
+    if mode is not Mode.DESKTOP:
+        return {"game"}, mode.label.upper(), "game"
     if keyboard_open:
         return {"osk"}, "KEYBOARD", "kb"
     if l2_held:

@@ -1,13 +1,21 @@
 #!/bin/sh
 # ds5: all-in-one DualSense desktop control (~/.local/share/ds5/ds5.py, user service ds5.service)
-# usage: ds5 start|stop|restart|status|log | osk (toggle keyboard) | help (toggle cheat sheet) | game (toggle game mode) | auto (keyboard: auto + manual <-> manual only) | lights (controller lights on / off)
+# usage: ds5 start|stop|restart|status|log | quit (stop everything of ds5, also the mic filter and a running dictation) | osk (toggle keyboard) | help (toggle cheat sheet) | desktop / game / xbox (that mode: desktop control, games see the PS5 controller, games see an Xbox 360 controller) | next (the next of them, like L2 + PS) | mode (print it) | run GAME [ARGS] (a game in Xbox mode) | auto (keyboard: auto + manual <-> manual only) | lights (controller lights on / off) | mic (talk) | mic setup|status|filter|gain|lock|buttons|remove
 SOCK=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ds5.sock
 send() { /usr/bin/python3 -c "import socket,sys;s=socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM);s.sendto(sys.argv[1].encode(),sys.argv[2])" "$1" "$SOCK"; }
 case "${1:-status}" in
-  start|stop|restart|status) exec systemctl --user "$1" ds5.service ;;
+  start) systemctl --user is-enabled -q ds5-mic.service 2>/dev/null && systemctl --user start --no-block ds5-mic.service
+         exec systemctl --user start ds5.service ;;
+  quit) command -v voxtype >/dev/null && [ "$(voxtype status 2>/dev/null)" != idle ] && voxtype record cancel
+        systemctl --user stop ds5.service ds5-mic.service ;;
+  stop|restart|status) exec systemctl --user "$1" ds5.service ;;
   log) exec journalctl --user -u ds5.service -n 50 -f ;;
-  osk|help|game|auto) send "$1" ;;
+  osk|help|desktop|game|xbox|next|auto) send "$1" ;;
+  mode) if systemctl --user is-active -q ds5.service; then echo "$(cat "${SOCK%.sock}-mode" 2>/dev/null)"; else echo off; fi ;;
+  mic) if [ $# -eq 1 ]; then send mic      # talk: same as L2 + touchpad press
+       else shift; cd "$HOME/.local/share/ds5" && exec /usr/bin/python3 -m dualsense.micsetup.cli "$@"; fi ;;
+  run) shift; exec /usr/bin/python3 "$HOME/.local/share/ds5/ds5-run.py" "$@" ;;
   lights) if systemctl --user is-active -q ds5.service; then send lights      # with a toast
           else cd "$HOME/.local/share/ds5" && exec /usr/bin/python3 -m dualsense.lights; fi ;;
-  *) echo "usage: ds5 start|stop|restart|status|log|osk|help|game|auto|lights" >&2; exit 2 ;;
+  *) echo "usage: ds5 start|stop|quit|restart|status|log|osk|help|desktop|game|xbox|next|mode|run|auto|lights|mic" >&2; exit 2 ;;
 esac

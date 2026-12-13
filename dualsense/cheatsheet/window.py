@@ -34,7 +34,7 @@ class CheatSheet:
     def update(self):
         if not self._window:
             return
-        active, label, mode_class = current_layer(self._modes.game, self._keyboard.visible, self._l2_held)
+        active, label, mode_class = current_layer(self._modes.mode, self._keyboard.visible, self._l2_held)
         for section_id, box in self._sections.items():
             set_class(box, "active", section_id in active)
         for css_class in MODE_CLASSES:

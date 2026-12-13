@@ -35,7 +35,7 @@ DESKTOP_PER_APP = {     # window class -> overrides of DESKTOP
 }
 FULLSCREEN_VIDEO = keys("F")    # YouTube, mpv, most players
 SEARCH_BOX = [CTRL, key("K")]   # browsers, YouTube, Slack, VS Code ...
-FUNCTIONS = {           # desktop, L2 held (L2 + PS = game mode works in every layer)
+FUNCTIONS = {           # desktop, L2 held (L2 + PS = next mode works in every layer)
     "L1": [SUPER, SHIFT, key("TAB")], "R1": [SUPER, key("TAB")],
     "UP": keys("VOLUMEUP"), "DOWN": keys("VOLUMEDOWN"), "LEFT": keys("MUTE"),
     "RIGHT": Command.TOGGLE_CHEAT_SHEET, "OPTIONS": Command.TOGGLE_AUTO_OPEN,

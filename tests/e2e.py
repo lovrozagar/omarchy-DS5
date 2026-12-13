@@ -207,7 +207,7 @@ def main():
     gamepad, touchpad = make_pad()
     log_lines = []
     env = {k: v for k, v in os.environ.items() if k != "LD_LIBRARY_PATH"}    # the T3 AppImage's, not ours
-    env.update(DS5_PAD_NAME=PAD, DS5_SOCKET=SOCKET, DS5_DEVICE_NAME=OUTPUT_NAME, LD_PRELOAD="/usr/lib/libgtk4-layer-shell.so",
+    env.update(DS5_PAD_NAME=PAD, DS5_SOCKET=SOCKET, DS5_MODE_FILE=SOCKET + ".mode", DS5_DEVICE_NAME=OUTPUT_NAME, LD_PRELOAD="/usr/lib/libgtk4-layer-shell.so",
                PYTHONUNBUFFERED="1")
     daemon = subprocess.Popen(["/usr/bin/python3", os.path.join(ROOT, "ds5.py")], env=env,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -392,27 +392,27 @@ def scenarios(d, gamepad, touchpad):
     print("\n# game mode")
     time.sleep(3)                                       # let the connect toast expire
     check("toast: gone when nothing happened", toasts() == [], toasts())
-    d.run(lambda: d.chord("L2", "PS"), settle=0.5)
+    d.run(lambda: d.chord("L2", "PS"), settle=0.9)
     check("toast: game mode shows one, on the overlay layer (above fullscreen)", toasts() == ["3"], toasts())
-    check("toast: says game mode", any("game mode True" in l for l in d.log_lines[-3:]), d.log_lines[-3:])
+    check("toast: says game mode", any("mode game" in l for l in d.log_lines[-3:]), d.log_lines[-3:])
     keys, motion = d.run(lambda: (d.tap("CROSS", "NORTH"), d.stick(e.ABS_X, 255, 0.2)))
     check("game mode: controller does nothing", not keys and not motion, (keys, motion))
     keys, _ = d.run(lambda: d.touch_press(), settle=0.5)
     check("game mode: touchpad does not open the keyboard", not overlays()["osk"], overlays())
-    d.run(lambda: d.chord("L2", "PS"), settle=0.5)
+    d.run(lambda: [d.chord("L2", "PS") for _ in range(2)], settle=0.9)
     keys, _ = d.run(lambda: d.tap("CROSS"))
-    check("L2 + PS again: back to desktop", keys == taps("BTN_LEFT"), keys)
+    check("L2 + PS twice: back to desktop", keys == taps("BTN_LEFT"), keys)
 
     print("\n# toast under spam")
-    d.run(lambda: [d.chord("L2", "PS") for _ in range(7)], settle=0.5)     # odd: ends in game mode
+    d.run(lambda: [d.chord("L2", "PS") for _ in range(7)], settle=0.9)     # 7 = 2 rounds and one: ends in game mode
     check("spam: still exactly one toast", toasts() == ["3"], toasts())
-    check("spam: ends in game mode", [l for l in d.log_lines if "game mode" in l][-1].endswith("True"),
-          [l for l in d.log_lines if "game mode" in l][-2:])
+    check("spam: ends in game mode", [l for l in d.log_lines if " mode " in l][-1].endswith("mode game"),
+          [l for l in d.log_lines if " mode " in l][-2:])
     time.sleep(2.5)
     check("spam: timer restarted by the last press (still up 2.5 s later)", toasts() == ["3"], toasts())
     time.sleep(1.5)
     check("spam: closes by itself", toasts() == [], toasts())
-    d.run(lambda: d.chord("L2", "PS"), settle=0.5)
+    d.run(lambda: [d.chord("L2", "PS") for _ in range(2)], settle=0.9)
     keys, _ = d.run(lambda: d.tap("CROSS"))
     check("spam: back to desktop afterwards", keys == taps("BTN_LEFT"), keys)
 

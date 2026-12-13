@@ -38,4 +38,5 @@ PAD_NAME = os.environ.get("DS5_PAD_NAME", "DualSense Wireless Controller")   # t
 DEVICE_NAME = os.environ.get("DS5_DEVICE_NAME", "ds5-desktop")   # virtual keyboard + mouse (Hyprland: flat accel, us layout)
 RUNTIME_DIR = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
 CONTROL_SOCKET = os.environ.get("DS5_SOCKET", os.path.join(RUNTIME_DIR, "ds5.sock"))
+MODE_FILE = os.environ.get("DS5_MODE_FILE", os.path.join(RUNTIME_DIR, "ds5-mode"))
 SETTINGS_FILE = os.path.expanduser("~/.config/ds5/settings.json")

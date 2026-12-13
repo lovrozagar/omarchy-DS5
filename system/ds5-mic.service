@@ -1,0 +1,13 @@
+[Unit]
+Description=DualSense microphone noise removal
+# Only while the controller is plugged in (70-ds5.rules names the device): a filter without its mic would be silence.
+After=pipewire.service wireplumber.service dev-ds5\x2dmic.device
+BindsTo=pipewire.service dev-ds5\x2dmic.device
+
+[Service]
+ExecStart=/usr/bin/env pipewire -c %h/.config/pipewire/ds5-mic.conf
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=dev-ds5\x2dmic.device

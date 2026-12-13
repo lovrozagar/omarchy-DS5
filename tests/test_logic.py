@@ -16,6 +16,10 @@ from dualsense.keyboard.highlight import Highlight
 from dualsense.keyboard.layout import TOTAL_WIDTH, place_keys
 from dualsense.keyboard.typist import Typist
 from dualsense.keymap import CTRL, SHIFT, SUPER, char_codes, keys
+from dualsense.mic import Mic
+from dualsense.mic_button import focused_windows, rank
+from dualsense.mic_identity import identity_of, is_mic_identity
+from dualsense.modes import Mode
 from dualsense.output import MotionAccumulator
 from dualsense.ui import announcements
 from tests.fakes import FakeDevice, FakeModes
@@ -180,12 +184,12 @@ class FocusTest(unittest.TestCase):
 class RouterTest(unittest.TestCase):
     def setUp(self):
         self.device = FakeDevice()
-        self.pad = PadState()
+        self.pad, self.mic = PadState(), mock.Mock()
         self.modes = FakeModes()
         self.keyboard = mock.Mock(visible=False, typing_mode=True)
         self.router = ButtonRouter(self.device, HeldButtons(self.device), self.pad, self.modes, self.keyboard,
                                    cheat_sheet=mock.Mock(), active_window=SimpleNamespace(class_name=None),
-                                   lights=mock.Mock())
+                                   lights=mock.Mock(), mic=self.mic)
         patcher = mock.patch("dualsense.controller.buttons.on_main_thread")
         self.on_main = patcher.start()
         self.addCleanup(patcher.stop)
@@ -212,18 +216,39 @@ class RouterTest(unittest.TestCase):
         self.press("L2", "EAST")
         self.assertEqual(self.device.down, set(keys("T")))
 
+    def test_l2_touchpad_press_talks_on_the_desktop_and_with_the_keyboard_open(self):
+        self.press("L2")
+        for visible in (False, True):
+            self.keyboard.visible = visible
+            self.router.touchpad_pressed()
+        self.assertEqual(self.mic.toggle.call_count, 2)
+
+    def test_touchpad_press_alone_toggles_the_keyboard(self):
+        self.router.touchpad_pressed()
+        self.on_main.assert_called_with(self.keyboard.toggle_pinned)
+        self.mic.toggle.assert_not_called()
+
+    def test_stick_clicks_do_nothing_while_l2_is_held(self):
+        self.press("L2", "L3", "R3")
+        self.assertEqual(self.device.down, set())
+
     def test_releasing_l2_first_leaves_nothing_stuck(self):
         self.press("L2", "L1")
         self.router.handle("L2", False)
         self.router.handle("L1", False)
         self.assertEqual(self.device.down, set())
 
-    def test_l2_ps_toggles_game_mode_and_game_mode_ignores_the_rest(self):
+    def test_l2_ps_selects_the_next_mode_and_game_modes_ignore_the_rest(self):
         self.press("L2", "PS")
-        self.assertEqual(self.modes.game_toggles, 1)
+        self.assertEqual(self.modes.next_presses, 1)
         self.modes.game = True
         self.press("CROSS")
         self.assertEqual(self.device.down, set())
+
+    def test_it_says_which_press_was_the_mode_combo(self):
+        self.assertFalse(self.router.handle("L2", True))
+        self.assertTrue(self.router.handle("PS", True))
+        self.assertFalse(self.router.handle("PS", False))
 
     def test_theater_mode_is_desktop_only(self):
         self.keyboard.visible = True
@@ -252,34 +277,112 @@ if __name__ == "__main__":
     unittest.main()
 
 
+GAME, DESKTOP = (Mode.GAME, tuple(Mode)), (Mode.DESKTOP, tuple(Mode))
+
+
 class AnnouncementsTest(unittest.TestCase):
     def test_each_mode_says_how_to_switch_back(self):
-        self.assertEqual(announcements.mode(True).keys, "L2 + PS")
-        self.assertEqual(announcements.mode(False).keys, "L2 + PS")
+        self.assertEqual(announcements.mode(*GAME).keys, "L2 + PS")
+        self.assertEqual(announcements.mode(*DESKTOP).keys, "L2 + PS")
 
     def test_game_mode_stays_up_longer_and_is_coloured_differently(self):
-        game, desktop = announcements.mode(True), announcements.mode(False)
+        game, desktop = announcements.mode(*GAME), announcements.mode(*DESKTOP)
         self.assertGreater(game.seconds, desktop.seconds)
         self.assertNotEqual(game.kind, desktop.kind)
 
     def test_the_switch_lights_the_current_state(self):
-        game, desktop = announcements.mode(True), announcements.mode(False)
-        self.assertEqual(game.options[game.current], "Game")
+        game, desktop = announcements.mode(*GAME), announcements.mode(*DESKTOP)
+        self.assertEqual(game.options[game.current], "PS5 game")
         self.assertEqual(desktop.options[desktop.current], "Desktop")
         manual = announcements.keyboard_auto(False)
         self.assertEqual(manual.options[manual.current], "By hand only")
 
     def test_reconnecting_shows_which_mode_the_controller_is_in(self):
-        for game in (True, False):
-            self.assertEqual(announcements.connected(game).current, announcements.mode(game).current)
-            self.assertIn("connected", announcements.connected(game).label)
+        for state in (GAME, DESKTOP):
+            self.assertEqual(announcements.connected(*state).current, announcements.mode(*state).current)
+            self.assertIn("connected", announcements.connected(*state).label)
 
     def test_every_kind_has_a_style(self):
         from dualsense.ui.toast import KINDS
-        events = [announcements.mode(True), announcements.mode(False), announcements.keyboard_auto(True),
-                  announcements.keyboard_auto(False), announcements.connected(True), announcements.lost(),
-                  announcements.lights(True), announcements.lights(False)]
+        events = [announcements.mode(*GAME), announcements.mode(*DESKTOP), announcements.keyboard_auto(True),
+                  announcements.keyboard_auto(False), announcements.connected(*GAME), announcements.lost(),
+                  announcements.lights(True), announcements.lights(False),
+                  *(announcements.mic(o) for o in ("app", "dictate", "stop", "none"))]
         self.assertTrue({event.kind for event in events} <= set(KINDS))
+
+
+class MicTest(unittest.TestCase):
+    def test_code_names_beat_the_language_of_the_page(self):
+        self.assertEqual(rank("音声で検索", "style-scope div voice-search-button"), 0)
+        for identity in ("mic", "MicButton", "composer-speech-button", "speech-to-text"):
+            self.assertTrue(is_mic_identity(identity), identity)
+        for identity in ("microsoft-btn", "dynamic-btn", "invoice-button", "text-to-speech-button", "voice-settings"):
+            self.assertFalse(is_mic_identity(identity), identity)
+
+    def test_labels_work_in_other_languages_and_word_forms(self):
+        for label in ("Pretražujte glasom", "Pretraživanje po glasu", "Sprachsuche", "Recherche vocale", "음성으로 검색",
+                      "Mikrofon einschalten", "Включить микрофон", "打开麦克风", "マイクをオン", "Uključi mikrofon"):
+            self.assertIsNotNone(rank(label), label)
+        for label in ("Postavke mikrofona", "Настройки микрофона", "麦克风设置", "Dopusti mikrofon", "マイクロソフト",
+                      "Buscar", "Pretraživanje", "Sesi kapat", "Moj centar za oglase"):
+            self.assertIsNone(rank(label), label)
+
+    def test_a_label_in_any_language_that_says_something_else_beats_the_code(self):
+        self.assertIsNone(rank("Настройки микрофона", "mic-button"))
+
+    def test_identity_takes_in_the_icon_and_a_wrapper_of_its_own_but_not_a_shared_toolbar(self):
+        def node(role, identity="", children=(), name=""):
+            made = mock.Mock()
+            made.get_role_name.return_value, made.get_name.return_value = role, name
+            made.get_attributes.return_value, made.get_accessible_id.return_value = {"id": identity}, ""
+            made.get_child_count.return_value = len(children)
+            made.get_child_at_index.side_effect = lambda i: children[i]
+            made.get_parent.return_value = None
+            for child in children:
+                child.get_parent.return_value = made
+            return made
+        icon = node("image", name="audio-input-microphone-symbolic")
+        alone, with_icon, neighbour = node("button"), node("button", children=[icon]), node("button")
+        wrapper = node("section", "voice-search-button", [alone])
+        node("section", "mic-toolbar", [wrapper, with_icon, neighbour])
+        self.assertTrue(is_mic_identity(identity_of(alone)))
+        self.assertTrue(is_mic_identity(identity_of(with_icon)))
+        self.assertFalse(is_mic_identity(identity_of(neighbour)))
+
+    def test_focused_window_is_found_despite_profile_suffix_and_popups(self):
+        page, popup, other = mock.Mock(), mock.Mock(), mock.Mock()
+        for window, name in ((page, "YouTube - Google Chrome - Ana"), (popup, ""), (other, "Mail - Google Chrome - Ana")):
+            window.get_name.return_value = name
+        self.assertEqual(focused_windows([popup, other, page], "YouTube - Google Chrome", "active"), [page])
+
+    def test_microphone_buttons_rank_by_how_clearly_they_say_so(self):
+        for name in ("Search with your voice", "Search by voice", "Pretraživanje glasom"):
+            self.assertIsNotNone(rank(name), name)
+        self.assertEqual(rank("Search with your voice"), 1)
+        self.assertLess(rank("Start dictation"), rank("Turn on microphone"))
+
+    def test_other_buttons_are_left_alone(self):
+        for name in ("", None, "Microsoft", "Invoice", "Glasanje", "Mute (m)", "Mute tab", "Microphone settings",
+                     "Select microphone", "Search", "Allow microphone", "Voicemail"):
+            self.assertIsNone(rank(name), name)
+
+    def run_mic(self, states, pressed):
+        results, voxtype = [], mock.Mock(return_value="")
+        with mock.patch("dualsense.mic.dictation_state", side_effect=states), \
+                mock.patch("dualsense.mic.press_focused_app", return_value=pressed) as press, \
+                mock.patch("dualsense.mic._voxtype", voxtype):
+            results = Mic(on_result=None)._act()
+        return results, voxtype.call_args, press.called
+
+    def test_the_apps_own_button_wins(self):
+        self.assertEqual(self.run_mic(["idle"], "Search with your voice"), (("app", "Search with your voice"), None, True))
+
+    def test_without_a_button_it_dictates_and_the_next_press_stops_it(self):
+        self.assertEqual(self.run_mic(["idle", "idle"], None), (("dictate", ""), mock.call("record", "start"), True))
+        self.assertEqual(self.run_mic(["recording"], None), (("stop", ""), mock.call("record", "stop"), False))
+
+    def test_without_either_it_says_so(self):
+        self.assertEqual(self.run_mic(["", ""], None)[0], ("none", ""))
 
 
 class LightsTest(unittest.TestCase):

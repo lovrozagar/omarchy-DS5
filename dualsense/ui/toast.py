@@ -7,7 +7,7 @@ from gi.repository import Gtk4LayerShell as LayerShell
 
 from .widgets import CORNER_GAP, controls, move_to_focused_monitor, overlay_window, set_class, styled, text
 
-KINDS = ("game", "desktop", "keyboard", "lights", "lost")
+KINDS = ("game", "desktop", "keyboard", "lights", "mic", "lost")
 SIZE = (360, 165)       # every toast, whatever it says: fits the widest (keyboard) and tallest (a switch) one
 
 

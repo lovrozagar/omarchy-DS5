@@ -1,0 +1,2680 @@
+{
+ "af": {
+  "mic": [
+   "demp mikrofoon",
+   "mikrofoon",
+   "ontdemp mikrofoon"
+  ],
+  "not_it": [
+   "blokkeer",
+   "geblokkeer",
+   "hulp",
+   "instellings",
+   "kies",
+   "kom meer te wete",
+   "laat toe",
+   "opsies",
+   "toestel",
+   "toestemmings"
+  ],
+  "search": [
+   "soek"
+  ],
+  "speak": [
+   "praat nou",
+   "spraakherkenning"
+  ],
+  "voice": [
+   "stem"
+  ],
+  "voice_search": [
+   "soek volgens stem"
+  ]
+ },
+ "am": {
+  "mic": [
+   "ማይክራፎን",
+   "ማይክሮፎን",
+   "የማይክሮፎን ድምፀ-ከል አንሳ",
+   "የማይክሮፎን ድምፀ-ከል አድርግ"
+  ],
+  "not_it": [
+   "መሣሪያ",
+   "ምረጥ",
+   "ቅንብሮች",
+   "ታግዷል",
+   "አማራጮች",
+   "አግድ",
+   "እገዛ",
+   "የበለጠ ለመረዳት",
+   "ይምረጡ",
+   "ፍቀድ",
+   "ፍቃዶች"
+  ],
+  "search": [
+   "ፍለጋ"
+  ],
+  "speak": [
+   "ንግግርን ማወቅ",
+   "አሁን ይናገሩ"
+  ],
+  "voice": [
+   "ድምፅ"
+  ],
+  "voice_search": [
+   "በድምጽ ይፈልጉ"
+  ]
+ },
+ "ar": {
+  "mic": [
+   "إعادة صوت الميكروفون",
+   "الميكروفون",
+   "كتم صوت الميكروفون",
+   "ميكروفون"
+  ],
+  "not_it": [
+   "اختيار",
+   "الأذونات",
+   "الإعدادات",
+   "جهاز",
+   "حظر",
+   "خيارات",
+   "سماح",
+   "محظور",
+   "مزيد من المعلومات",
+   "مساعدة"
+  ],
+  "search": [
+   "البحث"
+  ],
+  "speak": [
+   "التعرُّف على الكلام",
+   "تحدث الآن"
+  ],
+  "voice": [
+   "الصوت",
+   "صوت الإنسان"
+  ],
+  "voice_search": [
+   "البحث الصوتي"
+  ]
+ },
+ "as": {
+  "mic": [
+   "মাইক্ৰ’ফোন",
+   "মাইক্ৰ’ফ’ন",
+   "মাইক্ৰ’ফ’ন আনমিউট কৰক",
+   "মাইক্ৰ’ফ’ন মিউট কৰক"
+  ],
+  "not_it": [
+   "অধিক জানক",
+   "অনুমতি",
+   "অনুমতি দিয়ক",
+   "অৱৰোধ কৰক",
+   "অৱৰোধিত",
+   "ছেটিংসমূহ",
+   "ডিভাইচ",
+   "বাছনি কৰক",
+   "বিকল্প",
+   "সহায়"
+  ],
+  "search": [
+   "সন্ধান কৰক"
+  ],
+  "speak": [
+   "এতিয়া কওক",
+   "কথন চিনাক্তকৰণ"
+  ],
+  "voice": [
+   "voice"
+  ],
+  "voice_search": [
+   "কণ্ঠস্বৰৰ দ্বাৰা সন্ধান"
+  ]
+ },
+ "az": {
+  "mic": [
+   "mikrofon",
+   "mikrofonu susdurun",
+   "mikrofonu səssiz rejimdən çıxarın"
+  ],
+  "not_it": [
+   "ayarlar",
+   "bloklananlar",
+   "bloklayın",
+   "cihaz",
+   "i̇cazə verin",
+   "i̇cazələr",
+   "seçimlər",
+   "seçin",
+   "yardım",
+   "ətraflı öyrənin"
+  ],
+  "search": [
+   "axtar"
+  ],
+  "speak": [
+   "i̇ndi danışın",
+   "nitqin tanınması"
+  ],
+  "voice": [
+   "səs"
+  ],
+  "voice_search": [
+   "səsli axtarış"
+  ]
+ },
+ "be": {
+  "mic": [
+   "выключыць мікрафон",
+   "мікрафон",
+   "уключыць мікрафон"
+  ],
+  "not_it": [
+   "выбраць",
+   "даведацца больш",
+   "даведка",
+   "дазволы",
+   "дазволіць",
+   "заблакіравана",
+   "заблакіраваць",
+   "налады",
+   "параметры",
+   "прылада"
+  ],
+  "search": [
+   "пошук"
+  ],
+  "speak": [
+   "гаварыце",
+   "распазнаванне маўлення"
+  ],
+  "voice": [
+   "галасавы ўвод",
+   "чалавечы голас"
+  ],
+  "voice_search": [
+   "галасавы пошук"
+  ]
+ },
+ "bg": {
+  "mic": [
+   "включване на микрофона",
+   "заглушаване на микрофона",
+   "микрофон"
+  ],
+  "not_it": [
+   "блокиране",
+   "блокирано",
+   "избиране",
+   "избор",
+   "настройки",
+   "научете повече",
+   "опции",
+   "помощ",
+   "разрешаване",
+   "разрешения",
+   "устройство"
+  ],
+  "search": [
+   "търсене"
+  ],
+  "speak": [
+   "говорете сега",
+   "разпознаване на говор"
+  ],
+  "voice": [
+   "глас"
+  ],
+  "voice_search": [
+   "търсене с глас"
+  ]
+ },
+ "bn": {
+  "mic": [
+   "মাইক্রোফোন",
+   "মাইক্রোফোন আনমিউট করুন",
+   "মাইক্রোফোন মিউট করুন"
+  ],
+  "not_it": [
+   "অনুমতি দিন",
+   "অনুমতিগুলি",
+   "অবরুদ্ধ",
+   "আরও জানুন",
+   "ডিভাইস",
+   "নির্বাচন",
+   "বিকল্পসমূহ",
+   "বেছে নিন",
+   "ব্লক করুন",
+   "সহায়তা",
+   "সেটিংস"
+  ],
+  "search": [
+   "খুঁজুন"
+  ],
+  "speak": [
+   "এখনই বলুন",
+   "স্পিচ শনাক্তকরণ"
+  ],
+  "voice": [
+   "ভয়েস",
+   "মানব কণ্ঠস্বর"
+  ],
+  "voice_search": [
+   "ভয়েস দ্বারা খুঁজুন"
+  ]
+ },
+ "bs": {
+  "mic": [
+   "isključi mikrofon",
+   "mikrofon",
+   "uključi mikrofon"
+  ],
+  "not_it": [
+   "blokiraj",
+   "blokirano",
+   "dozvoli",
+   "odaberi",
+   "odobrenja",
+   "opcije",
+   "pomoć",
+   "postavke",
+   "saznajte više",
+   "uređaj"
+  ],
+  "search": [
+   "traži"
+  ],
+  "speak": [
+   "govorite sada",
+   "prepoznavanje govora"
+  ],
+  "voice": [
+   "glas",
+   "govor"
+  ],
+  "voice_search": [
+   "pretražujte glasom"
+  ]
+ },
+ "ca": {
+  "mic": [
+   "deixa de silenciar el micròfon",
+   "micròfon",
+   "silencia el micròfon"
+  ],
+  "not_it": [
+   "ajuda",
+   "bloqueja",
+   "bloquejat",
+   "configuració",
+   "dispositiu",
+   "més informació",
+   "opcions",
+   "permet",
+   "permisos",
+   "selecciona",
+   "tria"
+  ],
+  "search": [
+   "cerca"
+  ],
+  "speak": [
+   "parla ara",
+   "reconeixement de parla"
+  ],
+  "voice": [
+   "veu"
+  ],
+  "voice_search": [
+   "cerca per veu"
+  ]
+ },
+ "cs": {
+  "mic": [
+   "mikrofon",
+   "vypnout mikrofon",
+   "zapnout mikrofon"
+  ],
+  "not_it": [
+   "blokovat",
+   "další informace",
+   "možnosti",
+   "nastavení",
+   "nápověda",
+   "oprávnění",
+   "povolit",
+   "vybrat",
+   "zablokováno",
+   "zařízení",
+   "zvolit"
+  ],
+  "search": [
+   "vyhledávání"
+  ],
+  "speak": [
+   "mluvte",
+   "rozpoznávání řeči"
+  ],
+  "voice": [
+   "hlas",
+   "lidský hlas"
+  ],
+  "voice_search": [
+   "vyhledávat hlasem"
+  ]
+ },
+ "cy": {
+  "mic": [
+   "dad-ddistewi'r meicroffon",
+   "distewi'r meicroffon",
+   "meicroffon"
+  ],
+  "not_it": [
+   "caniatadau",
+   "caniatáu",
+   "cymorth",
+   "dewis",
+   "dewisiadau",
+   "dyfais",
+   "dysgu rhagor",
+   "gosodiadau",
+   "rhwystro",
+   "rhwystrwyd"
+  ],
+  "search": [
+   "chwilio"
+  ],
+  "speak": [
+   "adnabod llais",
+   "siaradwch nawr"
+  ],
+  "voice": [
+   "llais"
+  ],
+  "voice_search": [
+   "chwilio â llais"
+  ]
+ },
+ "da": {
+  "mic": [
+   "mikrofon",
+   "slå mikrofon fra",
+   "slå mikrofon til"
+  ],
+  "not_it": [
+   "bloker",
+   "blokeret",
+   "enhed",
+   "flere oplysninger",
+   "hjælp",
+   "indstillinger",
+   "tillad",
+   "tilladelser",
+   "valgmuligheder",
+   "vælg"
+  ],
+  "search": [
+   "søg"
+  ],
+  "speak": [
+   "indtal nu",
+   "talegenkendelse"
+  ],
+  "voice": [
+   "menneskestemme",
+   "stemme"
+  ],
+  "voice_search": [
+   "søg ved at indtale"
+  ]
+ },
+ "de": {
+  "mic": [
+   "mikrofon",
+   "mikrofon einschalten",
+   "mikrofon stummschalten"
+  ],
+  "not_it": [
+   "auswählen",
+   "berechtigungen",
+   "blockieren",
+   "blockiert",
+   "einstellungen",
+   "gerät",
+   "hilfe",
+   "optionen",
+   "weitere informationen",
+   "zulassen"
+  ],
+  "search": [
+   "suchen"
+  ],
+  "speak": [
+   "jetzt sprechen",
+   "spracherkennung"
+  ],
+  "voice": [
+   "menschliche stimme",
+   "stimme"
+  ],
+  "voice_search": [
+   "sprachsuche verwenden"
+  ]
+ },
+ "el": {
+  "mic": [
+   "κατάργηση σίγασησ μικροφώνου",
+   "μικρόφωνο",
+   "σίγαση μικροφώνου"
+  ],
+  "not_it": [
+   "άδειεσ",
+   "αποκλεισμένο",
+   "αποκλεισμόσ",
+   "βοήθεια",
+   "επιλογέσ",
+   "επιλογή",
+   "επιτρέπεται",
+   "μάθετε περισσότερα",
+   "ρυθμίσεισ",
+   "συσκευή"
+  ],
+  "search": [
+   "αναζήτηση"
+  ],
+  "speak": [
+   "αναγνώριση ομιλίασ",
+   "μιλήστε τώρα"
+  ],
+  "voice": [
+   "φωνή"
+  ],
+  "voice_search": [
+   "αναζήτηση με φωνή"
+  ]
+ },
+ "en": {
+  "mic": [
+   "microphone",
+   "mute microphone",
+   "unmute microphone"
+  ],
+  "not_it": [
+   "allow",
+   "block",
+   "blocked",
+   "choose",
+   "device",
+   "help",
+   "learn more",
+   "options",
+   "permissions",
+   "read aloud",
+   "select",
+   "settings"
+  ],
+  "search": [
+   "search"
+  ],
+  "speak": [
+   "speak now",
+   "speech recognition"
+  ],
+  "voice": [
+   "speech",
+   "voice"
+  ],
+  "voice_search": [
+   "search by voice",
+   "voice search"
+  ]
+ },
+ "es": {
+  "mic": [
+   "activar micrófono",
+   "micrófono",
+   "silenciar micrófono"
+  ],
+  "not_it": [
+   "ayuda",
+   "bloqueado",
+   "bloquear",
+   "configuración",
+   "dispositivo",
+   "más información",
+   "opciones",
+   "permisos",
+   "permitir",
+   "seleccionar"
+  ],
+  "search": [
+   "buscar"
+  ],
+  "speak": [
+   "habla ahora",
+   "reconocimiento de voz"
+  ],
+  "voice": [
+   "voz",
+   "voz humana"
+  ],
+  "voice_search": [
+   "búsqueda por voz"
+  ]
+ },
+ "es-419": {
+  "mic": [
+   "activar el micrófono",
+   "micrófono",
+   "silenciar micrófono"
+  ],
+  "not_it": [
+   "ayuda",
+   "bloqueados",
+   "bloquear",
+   "configuración",
+   "dispositivo",
+   "más información",
+   "opciones",
+   "permisos",
+   "permitir",
+   "seleccionar"
+  ],
+  "search": [
+   "buscar"
+  ],
+  "speak": [
+   "hablar ahora",
+   "reconocimiento de voz"
+  ],
+  "voice": [
+   "voz",
+   "voz humana"
+  ],
+  "voice_search": [
+   "buscar por voz"
+  ]
+ },
+ "et": {
+  "mic": [
+   "mikrofon",
+   "tühista mikrofoni vaigistus",
+   "vaigista mikrofon"
+  ],
+  "not_it": [
+   "abi",
+   "blokeeri",
+   "blokeeritud",
+   "lisateave",
+   "load",
+   "luba",
+   "seade",
+   "seaded",
+   "vali",
+   "valikud"
+  ],
+  "search": [
+   "otsi"
+  ],
+  "speak": [
+   "alustage rääkimist",
+   "kõnetuvastus"
+  ],
+  "voice": [
+   "hääl"
+  ],
+  "voice_search": [
+   "häälotsing"
+  ]
+ },
+ "eu": {
+  "mic": [
+   "aktibatu mikrofonoa",
+   "desaktibatu mikrofonoa",
+   "mikrofonoa"
+  ],
+  "not_it": [
+   "aukerak",
+   "aukeratu",
+   "baimenak",
+   "baimendu",
+   "blokeatu",
+   "blokeatuta",
+   "ezarpenak",
+   "gailua",
+   "hautatu",
+   "laguntza",
+   "lortu informazio gehiago"
+  ],
+  "search": [
+   "bilaketa"
+  ],
+  "speak": [
+   "hitz egin",
+   "hizketa-hautematea"
+  ],
+  "voice": [
+   "ahots",
+   "ahotsa"
+  ],
+  "voice_search": [
+   "bilatu ahotsaren bidez"
+  ]
+ },
+ "fa": {
+  "mic": [
+   "صامت کردن میکروفون",
+   "صدادار کردن میکروفون",
+   "میکروفن",
+   "میکروفون"
+  ],
+  "not_it": [
+   "اجازه دادن",
+   "اجازهها",
+   "انتخاب",
+   "بیشتر بدانید",
+   "تنظیمات",
+   "دستگاه",
+   "راهنما",
+   "مسدود است",
+   "مسدود کردن",
+   "گزینهها"
+  ],
+  "search": [
+   "جستجو"
+  ],
+  "speak": [
+   "تشخیص گفتار",
+   "صحبت کنید"
+  ],
+  "voice": [
+   "صدا",
+   "صدای انسان"
+  ],
+  "voice_search": [
+   "جستجو با صدا"
+  ]
+ },
+ "fi": {
+  "mic": [
+   "mikrofoni",
+   "mykistä mikrofoni",
+   "poista mikrofonin mykistys"
+  ],
+  "not_it": [
+   "asetukset",
+   "estetty",
+   "estä",
+   "laite",
+   "lisätietoja",
+   "luvat",
+   "ohje",
+   "salli",
+   "valitse"
+  ],
+  "search": [
+   "haku"
+  ],
+  "speak": [
+   "puheentunnistus",
+   "puhu nyt"
+  ],
+  "voice": [
+   "ihmisääni",
+   "ääni"
+  ],
+  "voice_search": [
+   "puhehaku"
+  ]
+ },
+ "fil": {
+  "mic": [
+   "i-mute ang mikropono",
+   "i-unmute ang mikropono",
+   "mikropono"
+  ],
+  "not_it": [
+   "device",
+   "i-block",
+   "matuto pa",
+   "mga pagpipilian",
+   "mga pahintulot",
+   "mga setting",
+   "naka-block",
+   "payagan",
+   "pumili",
+   "tulong"
+  ],
+  "search": [
+   "hanapin"
+  ],
+  "speak": [
+   "magsalita ngayon",
+   "pagkilala sa speech"
+  ],
+  "voice": [
+   "boses",
+   "voice"
+  ],
+  "voice_search": [
+   "maghanap sa pamamagitan ng boses"
+  ]
+ },
+ "fr": {
+  "mic": [
+   "désactiver le micro",
+   "micro",
+   "réactiver le micro"
+  ],
+  "not_it": [
+   "aide",
+   "appareil",
+   "autorisations",
+   "autoriser",
+   "bloquer",
+   "bloqué",
+   "en savoir plus",
+   "options",
+   "paramètres",
+   "sélectionner"
+  ],
+  "search": [
+   "rechercher"
+  ],
+  "speak": [
+   "parlez maintenant",
+   "reconnaissance vocale"
+  ],
+  "voice": [
+   "voix",
+   "voix humaine"
+  ],
+  "voice_search": [
+   "recherche vocale"
+  ]
+ },
+ "fr-CA": {
+  "mic": [
+   "désactiver le microphone",
+   "microphone",
+   "réactiver le microphone"
+  ],
+  "not_it": [
+   "aide",
+   "appareil",
+   "autorisations",
+   "autoriser",
+   "bloquer",
+   "bloqué",
+   "choisir",
+   "en savoir plus",
+   "options",
+   "paramètres",
+   "sélectionner"
+  ],
+  "search": [
+   "rechercher"
+  ],
+  "speak": [
+   "parlez maintenant",
+   "reconnaissance vocale"
+  ],
+  "voice": [
+   "voix",
+   "voix humaine"
+  ],
+  "voice_search": [
+   "recherche vocale"
+  ]
+ },
+ "gl": {
+  "mic": [
+   "activar son do micro",
+   "micrófono",
+   "silenciar micrófono"
+  ],
+  "not_it": [
+   "axuda",
+   "bloqueada",
+   "bloquear",
+   "configuración",
+   "dispositivo",
+   "escoller",
+   "máis información",
+   "opcións",
+   "permisos",
+   "permitir",
+   "seleccionar"
+  ],
+  "search": [
+   "buscar"
+  ],
+  "speak": [
+   "fala agora",
+   "recoñecemento de voz"
+  ],
+  "voice": [
+   "voz"
+  ],
+  "voice_search": [
+   "busca por voz"
+  ]
+ },
+ "gu": {
+  "mic": [
+   "માઇક્રોફોન",
+   "માઇક્રોફોન અનમ્યૂટ કરો",
+   "માઇક્રોફોન મ્યૂટ કરો"
+  ],
+  "not_it": [
+   "અવરોધિત કરો",
+   "ઉપકરણ",
+   "પરવાનગીઓ",
+   "પસંદ કરો",
+   "બ્લૉક કરેલ",
+   "મંજૂરી આપો",
+   "વધુ જાણો",
+   "વિકલ્પો",
+   "સહાય",
+   "સેટિંગ"
+  ],
+  "search": [
+   "શોધો"
+  ],
+  "speak": [
+   "વાણી ઓળખ",
+   "હવે બોલો"
+  ],
+  "voice": [
+   "અવાજ"
+  ],
+  "voice_search": [
+   "વૉઇસ દ્વારા શોધો"
+  ]
+ },
+ "hi": {
+  "mic": [
+   "माइक्रोफ़ोन",
+   "माइक्रोफ़ोन को अनम्यूट करें",
+   "माइक्रोफ़ोन को म्यूट करें"
+  ],
+  "not_it": [
+   "अनुमति दें",
+   "अनुमतियां",
+   "चुनें",
+   "ज़्यादा जानें",
+   "डिवाइस",
+   "ब्लॉक करें",
+   "ब्लॉक किया गया है",
+   "विकल्प",
+   "सहायता",
+   "सेटिंग"
+  ],
+  "search": [
+   "खोजें"
+  ],
+  "speak": [
+   "अब बोलें",
+   "बोली पहचानने की सुविधा से जुड़ी सेटिंग पर जाएं"
+  ],
+  "voice": [
+   "voice",
+   "स्वर"
+  ],
+  "voice_search": [
+   "बोलकर खोजें"
+  ]
+ },
+ "hr": {
+  "mic": [
+   "isključi mikrofon",
+   "mikrofon",
+   "uključi mikrofon"
+  ],
+  "not_it": [
+   "blokiraj",
+   "blokirano",
+   "dopusti",
+   "dopuštenja",
+   "odaberi",
+   "opcije",
+   "pomoć",
+   "postavke",
+   "saznajte više",
+   "uređaj"
+  ],
+  "search": [
+   "traži"
+  ],
+  "speak": [
+   "govorite sad",
+   "prepoznavanje govora"
+  ],
+  "voice": [
+   "glasovno"
+  ],
+  "voice_search": [
+   "pretraživanje po glasu"
+  ]
+ },
+ "hu": {
+  "mic": [
+   "mikrofon",
+   "mikrofon némítása",
+   "mikrofon némításának feloldása"
+  ],
+  "not_it": [
+   "beállítások",
+   "engedélyek",
+   "engedélyezés",
+   "kiválaszt",
+   "kiválasztás",
+   "készülék",
+   "letiltva",
+   "letiltás",
+   "súgó",
+   "további információ"
+  ],
+  "search": [
+   "keresés"
+  ],
+  "speak": [
+   "beszédfelismerés",
+   "most beszéljen"
+  ],
+  "voice": [
+   "emberi hang",
+   "hang"
+  ],
+  "voice_search": [
+   "hangalapú keresés"
+  ]
+ },
+ "hy": {
+  "mic": [
+   "անջատել խոսափողը",
+   "խոսափող",
+   "միացնել խոսափողը"
+  ],
+  "not_it": [
+   "արգելափակել",
+   "արգելափակված է",
+   "ընտրանքներ",
+   "ընտրել",
+   "թույլ տալ",
+   "թույլտվություններ",
+   "իմանալ ավելին",
+   "կարգավորումներ",
+   "սարք",
+   "օգնություն"
+  ],
+  "search": [
+   "որոնում"
+  ],
+  "speak": [
+   "խոսեք հիմա",
+   "խոսքի ճանաչում"
+  ],
+  "voice": [
+   "ձայն",
+   "ձայնային"
+  ],
+  "voice_search": [
+   "ձայնային որոնում"
+  ]
+ },
+ "id": {
+  "mic": [
+   "aktifkan mikrofon",
+   "mikrofon",
+   "nonaktifkan mikrofon"
+  ],
+  "not_it": [
+   "bantuan",
+   "blokir",
+   "diblokir",
+   "izin",
+   "izinkan",
+   "opsi",
+   "pelajari lebih lanjut",
+   "perangkat",
+   "pilih",
+   "setelan"
+  ],
+  "search": [
+   "telusuri"
+  ],
+  "speak": [
+   "bicaralah sekarang",
+   "pengenalan ucapan"
+  ],
+  "voice": [
+   "suara",
+   "suara manusia"
+  ],
+  "voice_search": [
+   "telusuri dengan suara"
+  ]
+ },
+ "is": {
+  "mic": [
+   "hljóðnemi",
+   "kveikja á hljóðnema",
+   "slökkva á hljóðnema"
+  ],
+  "not_it": [
+   "frekari upplýsingar",
+   "heimildir",
+   "hjálp",
+   "leyfa",
+   "lokað fyrir aðgang",
+   "setja á bannlista",
+   "stillingar",
+   "tæki",
+   "valkostir",
+   "velja"
+  ],
+  "search": [
+   "leita"
+  ],
+  "speak": [
+   "raddgreining",
+   "talaðu núna"
+  ],
+  "voice": [
+   "mannsrödd",
+   "tal"
+  ],
+  "voice_search": [
+   "nota raddleit"
+  ]
+ },
+ "it": {
+  "mic": [
+   "disattiva microfono",
+   "microfono",
+   "riattiva microfono"
+  ],
+  "not_it": [
+   "autorizzazione negata",
+   "autorizzazioni",
+   "blocca",
+   "consenti",
+   "dispositivo",
+   "guida",
+   "impostazioni",
+   "opzioni",
+   "scegli",
+   "scopri di più",
+   "seleziona"
+  ],
+  "search": [
+   "cerca"
+  ],
+  "speak": [
+   "parla adesso",
+   "riconoscimento vocale"
+  ],
+  "voice": [
+   "voce",
+   "voce umana"
+  ],
+  "voice_search": [
+   "ricerca vocale"
+  ]
+ },
+ "iw": {
+  "mic": [
+   "ביטול של השתקת המיקרופון",
+   "השתקת המיקרופון",
+   "מיקרופון"
+  ],
+  "not_it": [
+   "אפשרויות",
+   "בחירה",
+   "הגדרות",
+   "הרשאות",
+   "זה בסדר",
+   "חסום",
+   "חסימה",
+   "למידע נוסף",
+   "מכשיר",
+   "עזרה"
+  ],
+  "search": [
+   "חיפוש"
+  ],
+  "speak": [
+   "דיבור עכשיו",
+   "זיהוי דיבור"
+  ],
+  "voice": [
+   "קול",
+   "קול אנושי"
+  ],
+  "voice_search": [
+   "חיפוש קולי"
+  ]
+ },
+ "ja": {
+  "mic": [
+   "マイク",
+   "マイクのミュートを解除",
+   "マイクをミュート"
+  ],
+  "not_it": [
+   "オプション",
+   "デバイス",
+   "ブロック",
+   "ヘルプ",
+   "権限",
+   "設定",
+   "許可する",
+   "詳細",
+   "選択"
+  ],
+  "search": [
+   "検索"
+  ],
+  "speak": [
+   "お話しください",
+   "音声認識"
+  ],
+  "voice": [
+   "声",
+   "音声"
+  ],
+  "voice_search": [
+   "音声検索"
+  ]
+ },
+ "ka": {
+  "mic": [
+   "მიკროფონი",
+   "მიკროფონის დადუმება",
+   "მიკროფონის დადუმების მოხსნა"
+  ],
+  "not_it": [
+   "არჩევა",
+   "დაბლოკვა",
+   "დაბლოკილი",
+   "დაშვება",
+   "დახმარება",
+   "მოწყობილობა",
+   "ნებართვები",
+   "პარამეტრები",
+   "შეიტყვეთ მეტი"
+  ],
+  "search": [
+   "ძიება"
+  ],
+  "speak": [
+   "ილაპარაკეთ",
+   "მეტყველების ამოცნობა"
+  ],
+  "voice": [
+   "ხმა"
+  ],
+  "voice_search": [
+   "ძიება ხმით"
+  ]
+ },
+ "kk": {
+  "mic": [
+   "микрофон",
+   "микрофон дыбысын қосу",
+   "микрофон дыбысын өшіру"
+  ],
+  "not_it": [
+   "анықтама",
+   "блоктау",
+   "опциялар",
+   "параметрлер",
+   "рұқсат беру",
+   "рұқсаттар",
+   "таңдау",
+   "толық ақпарат",
+   "тыйым салынған",
+   "құрылғы"
+  ],
+  "search": [
+   "іздеу"
+  ],
+  "speak": [
+   "айта беріңіз",
+   "сөз тану"
+  ],
+  "voice": [
+   "дауыс",
+   "микрофон"
+  ],
+  "voice_search": [
+   "дауыспен іздеу"
+  ]
+ },
+ "km": {
+  "mic": [
+   "បិទសំឡេងមីក្រូហ្វូន",
+   "បើកសំឡេងមីក្រូហ្វូន",
+   "មីក្រូហ្វូននិងណោតភ្លេងបី",
+   "ម៉ៃក្រូហ្វូន"
+  ],
+  "not_it": [
+   "ការកំណត់",
+   "ការអនុញ្ញាត",
+   "ជម្រើស",
+   "ជំនួយ",
+   "ជ្រើសរើស",
+   "ទប់ស្កាត់",
+   "បានរារាំង",
+   "ស្វែងយល់បន្ថែម",
+   "អនុញ្ញាត",
+   "ឧបករណ៍"
+  ],
+  "search": [
+   "ស្វែងរក"
+  ],
+  "speak": [
+   "ការសម្គាល់ការនិយាយ",
+   "និយាយឥឡូវនេះ"
+  ],
+  "voice": [
+   "សម្លេង"
+  ],
+  "voice_search": [
+   "ស្វែងរកដោយសម្លេង"
+  ]
+ },
+ "kn": {
+  "mic": [
+   "ಮೈಕ್ರೋಫೋನ್",
+   "ಮೈಕ್ರೋಫೋನ್ ಅನ್ಮ್ಯೂಟ್ ಮಾಡಿ",
+   "ಮೈಕ್ರೋಫೋನ್ ಮ್ಯೂಟ್ ಮಾಡಿ"
+  ],
+  "not_it": [
+   "ಅನುಮತಿಗಳು",
+   "ಅನುಮತಿಸಿ",
+   "ಆಯ್ಕೆಗಳು",
+   "ಆಯ್ಕೆಮಾಡಿ",
+   "ಆರಿಸಿ",
+   "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
+   "ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ",
+   "ನಿರ್ಬಂಧಿಸು",
+   "ಸಹಾಯ",
+   "ಸಾಧನ",
+   "ಸೆಟ್ಟಿಂಗ್ಗಳು"
+  ],
+  "search": [
+   "ಹುಡುಕಿ"
+  ],
+  "speak": [
+   "ಈಗ ಮಾತನಾಡಿ",
+   "ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ"
+  ],
+  "voice": [
+   "ಧ್ವನಿ",
+   "ಮಾನವ ಧ್ವನಿ"
+  ],
+  "voice_search": [
+   "ಧ್ವನಿ ಮೂಲಕ ಹುಡುಕಿ"
+  ]
+ },
+ "ko": {
+  "mic": [
+   "마이크",
+   "마이크 음소거",
+   "마이크 음소거 해제"
+  ],
+  "not_it": [
+   "권한",
+   "기기",
+   "도움말",
+   "선택",
+   "설정",
+   "옵션",
+   "자세히 알아보기",
+   "차단",
+   "차단됨",
+   "허용"
+  ],
+  "search": [
+   "검색"
+  ],
+  "speak": [
+   "말하세요",
+   "음성 인식"
+  ],
+  "voice": [
+   "음성"
+  ],
+  "voice_search": [
+   "음성 검색"
+  ]
+ },
+ "ky": {
+  "mic": [
+   "микрофон",
+   "микрофондун үнүн чыгаруу",
+   "микрофондун үнүн өчүрүү"
+  ],
+  "not_it": [
+   "бөгөттөлгөн",
+   "бөгөттөө",
+   "жардам",
+   "кошумча маалымат",
+   "ооба",
+   "параметрлер",
+   "тандаңыз",
+   "тандоо",
+   "түзмөк",
+   "уруксаттар"
+  ],
+  "search": [
+   "издөө"
+  ],
+  "speak": [
+   "кепти таануу",
+   "сүйлөңүз"
+  ],
+  "voice": [
+   "үн"
+  ],
+  "voice_search": [
+   "айтып издөө"
+  ]
+ },
+ "lo": {
+  "mic": [
+   "ປິດສຽງໄມໂຄຣໂຟນ",
+   "ເຊົາປິດສຽງໄມໂຄຣໂຟນ",
+   "ໄມ",
+   "ໄມໂຄຣໂຟນ"
+  ],
+  "not_it": [
+   "ການຕັ້ງຄ່າ",
+   "ການອະນຸຍາດ",
+   "ຊ່ວຍເຫຼືອ",
+   "ທາງເລືອກ",
+   "ບລັອກ",
+   "ບລັອກແລ້ວ",
+   "ສຶກສາເພີ່ມເຕີມ",
+   "ອະນຸຍາດ",
+   "ອຸປະກອນ",
+   "ເລືອກ"
+  ],
+  "search": [
+   "ຊອກຫາ"
+  ],
+  "speak": [
+   "ການຈຳແນກສຽງເວົ້າ",
+   "ເວົ້າດຽວນີ້"
+  ],
+  "voice": [
+   "ສຽງ"
+  ],
+  "voice_search": [
+   "ຊອກຫາດ້ວຍສຽງ"
+  ]
+ },
+ "lt": {
+  "mic": [
+   "mikrofonas",
+   "nutildyti mikrofoną",
+   "įjungti mikrofono garsą"
+  ],
+  "not_it": [
+   "blokuoti",
+   "leidimai",
+   "leisti",
+   "nustatymai",
+   "pagalba",
+   "parinktys",
+   "pasirinkti",
+   "sužinokite daugiau",
+   "užblokuoti",
+   "įrenginys"
+  ],
+  "search": [
+   "ieškoti"
+  ],
+  "speak": [
+   "kalbos atpažinimas",
+   "kalbėti dabar"
+  ],
+  "voice": [
+   "balsas",
+   "žmogaus balsas"
+  ],
+  "voice_search": [
+   "ieškoti balsu"
+  ]
+ },
+ "lv": {
+  "mic": [
+   "ieslēgt mikrofonu",
+   "izslēgt mikrofonu",
+   "mikrofons"
+  ],
+  "not_it": [
+   "atlasīt",
+   "atļaujas",
+   "atļaut",
+   "bloķēt",
+   "bloķēts",
+   "ierīce",
+   "iestatījumi",
+   "izvēlēties",
+   "opcijas",
+   "palīdzība",
+   "uzzināt vairāk"
+  ],
+  "search": [
+   "meklēt"
+  ],
+  "speak": [
+   "runas atpazīšana",
+   "runājiet tūlīt"
+  ],
+  "voice": [
+   "balss"
+  ],
+  "voice_search": [
+   "meklēt, izmantojot balsi"
+  ]
+ },
+ "mk": {
+  "mic": [
+   "вклучи го звукот на микрофонот",
+   "исклучете звук на микрофонот",
+   "микрофон"
+  ],
+  "not_it": [
+   "блокирано",
+   "блокирај",
+   "дозволи",
+   "дознајте повеќе",
+   "избери",
+   "опции",
+   "помош",
+   "поставки",
+   "уред"
+  ],
+  "search": [
+   "барај"
+  ],
+  "speak": [
+   "зборувајте сега",
+   "препознавање говор"
+  ],
+  "voice": [
+   "глас",
+   "човечки глас"
+  ],
+  "voice_search": [
+   "барај со глас"
+  ]
+ },
+ "ml": {
+  "mic": [
+   "മൈക്രോഫോൺ",
+   "മൈക്രോഫോൺ അൺമ്യൂട്ട് ചെയ്യുക",
+   "മൈക്രോഫോൺ മ്യൂട്ട് ചെയ്യുക"
+  ],
+  "not_it": [
+   "അനുമതികൾ",
+   "അനുവദിക്കൂ",
+   "ഉപകരണം",
+   "ഓപ്ഷനുകൾ",
+   "കൂടുതലറിയുക",
+   "ക്രമീകരണം",
+   "തടഞ്ഞു",
+   "തടയുക",
+   "തിരഞ്ഞെടുക്കുക",
+   "സഹായം"
+  ],
+  "search": [
+   "തിരയുക"
+  ],
+  "speak": [
+   "ഇപ്പോള് സംസാരിക്കുക",
+   "സംഭാഷണം തിരിച്ചറിയൽ"
+  ],
+  "voice": [
+   "വോയ്സ്"
+  ],
+  "voice_search": [
+   "വോയ്സ് ഉപയോഗിച്ച് തിരയുക"
+  ]
+ },
+ "mn": {
+  "mic": [
+   "микрофон",
+   "микрофоны дууг нээх",
+   "микрофоны дууг хаах"
+  ],
+  "not_it": [
+   "блоклох",
+   "зөвшөөрлүүд",
+   "зөвшөөрөх",
+   "нэмэлт мэдээлэл авах",
+   "сонголтууд",
+   "сонгох",
+   "тохиргоо",
+   "тусламж",
+   "төхөөрөмж",
+   "хаагдсан"
+  ],
+  "search": [
+   "хайлт"
+  ],
+  "speak": [
+   "одоо ярьж болно",
+   "яриа таних"
+  ],
+  "voice": [
+   "дуу хоолой"
+  ],
+  "voice_search": [
+   "дуут хайлт"
+  ]
+ },
+ "mr": {
+  "mic": [
+   "मायक्रोफोन",
+   "मायक्रोफोन अनम्यूट करा",
+   "मायक्रोफोन म्यूट करा"
+  ],
+  "not_it": [
+   "अधिक जाणून घ्या",
+   "डिव्हाइस",
+   "निवडा",
+   "परवानगी द्या",
+   "परवानग्या",
+   "पर्याय",
+   "ब्लॉक करा",
+   "ब्लॉक केले",
+   "मदत",
+   "सेटिंग्ज"
+  ],
+  "search": [
+   "शोधा"
+  ],
+  "speak": [
+   "आता बोला",
+   "स्पीच रेकग्निशन"
+  ],
+  "voice": [
+   "व्हॉइस"
+  ],
+  "voice_search": [
+   "व्हॉइसनुसार शोधा"
+  ]
+ },
+ "ms": {
+  "mic": [
+   "mikrofon",
+   "nyahredamkan mikrofon",
+   "redamkan mikrofon"
+  ],
+  "not_it": [
+   "bantuan",
+   "benarkan",
+   "disekat",
+   "kebenaran",
+   "ketahui lebih lanjut",
+   "peranti",
+   "pilih",
+   "pilihan",
+   "sekat",
+   "tetapan"
+  ],
+  "search": [
+   "carian"
+  ],
+  "speak": [
+   "cakap sekarang",
+   "pengecaman pertuturan"
+  ],
+  "voice": [
+   "suara",
+   "suara manusia"
+  ],
+  "voice_search": [
+   "cari melalui suara"
+  ]
+ },
+ "my": {
+  "mic": [
+   "မိုက်ကရိုဖုန်း",
+   "မိုက်ခရိုဖုန်း",
+   "မိုက်ခရိုဖုန်း ပြန်ဖွင့်ရန်",
+   "မိုက်ခရိုဖုန်းကို အသံပိတ်ရန်"
+  ],
+  "not_it": [
+   "ခွင့်ပြုချက်များ",
+   "ခွင့်ပြုရန်",
+   "စက်ပစ္စည်း",
+   "ဆက်တင်များ",
+   "ပိတ်ဆို့ထား",
+   "ပိတ်ဆို့ရန်",
+   "ပိုမိုလေ့လာရန်",
+   "ရွေးချယ်ရန်",
+   "ရွေးစရာများ",
+   "ရွေးရန်",
+   "အကူအညီ"
+  ],
+  "search": [
+   "ရှာဖွေမှု"
+  ],
+  "speak": [
+   "စကားသံ မှတ်မိခြင်း",
+   "ယခုပြောပါ"
+  ],
+  "voice": [
+   "လူ့အသံ",
+   "အသံ"
+  ],
+  "voice_search": [
+   "အသံဖြင့် ရှာဖွေမှု"
+  ]
+ },
+ "ne": {
+  "mic": [
+   "माइक्रोफोन",
+   "माइक्रोफोन अनम्युट गर्नुहोस्",
+   "माइक्रोफोन म्युट गर्नुहोस्"
+  ],
+  "not_it": [
+   "अनुमति दिनुहोस्",
+   "अनुमतिहरू",
+   "चयन गर्नुहोस्",
+   "छनौट गर्नुहोस्",
+   "डिभाइस",
+   "थप जान्नुहोस्",
+   "ब्लक गरिएको छ",
+   "मद्दत",
+   "रोक्नुहोस्",
+   "विकल्पहरू",
+   "सेटिङहरू"
+  ],
+  "search": [
+   "खोज्नुहोस्"
+  ],
+  "speak": [
+   "अब बोल्नुहोस्",
+   "वाक् पहिचान"
+  ],
+  "voice": [
+   "भ्वाइस"
+  ],
+  "voice_search": [
+   "आवाजद्वारा खोज्नुहोस्"
+  ]
+ },
+ "nl": {
+  "mic": [
+   "microfoon",
+   "microfoon aanzetten",
+   "microfoon uitzetten"
+  ],
+  "not_it": [
+   "apparaat",
+   "blokkeren",
+   "geblokkeerd",
+   "hulp",
+   "instellingen",
+   "kiezen",
+   "meer informatie",
+   "opties",
+   "rechten",
+   "selecteren",
+   "toestaan"
+  ],
+  "search": [
+   "zoeken"
+  ],
+  "speak": [
+   "begin nu te spreken",
+   "spraakherkenning"
+  ],
+  "voice": [
+   "menselijke stem",
+   "spraak"
+  ],
+  "voice_search": [
+   "spraakgestuurd zoeken"
+  ]
+ },
+ "no": {
+  "mic": [
+   "mikrofon",
+   "slå av mikrofonen",
+   "slå på mikrofonen"
+  ],
+  "not_it": [
+   "alternativer",
+   "blokkert",
+   "blokkér",
+   "enhet",
+   "finn ut mer",
+   "hjelp",
+   "innstillinger",
+   "tillat",
+   "tillatelser",
+   "velg"
+  ],
+  "search": [
+   "søk"
+  ],
+  "speak": [
+   "snakk nå",
+   "talegjenkjenning"
+  ],
+  "voice": [
+   "stemme",
+   "tale"
+  ],
+  "voice_search": [
+   "søk med tale"
+  ]
+ },
+ "or": {
+  "mic": [
+   "ମାଇକ୍ରୋଫୋନକୁ ଅନମ୍ୟୁଟ୍ କରନ୍ତୁ",
+   "ମାଇକ୍ରୋଫୋନକୁ ମ୍ୟୁଟ୍ କରନ୍ତୁ",
+   "ମାଇକ୍ରୋଫୋନ୍"
+  ],
+  "not_it": [
+   "ଅଧିକ ଜାଣନ୍ତୁ",
+   "ଅନୁମତି",
+   "ଅନୁମତିଗୁଡ଼ିକ",
+   "ଅବରୋଧ କରନ୍ତୁ",
+   "ଚୟନ କରନ୍ତୁ",
+   "ଡିଭାଇସ୍",
+   "ବାଛନ୍ତୁ",
+   "ବିକଳ୍ପଗୁଡ଼ିକ",
+   "ବ୍ଲକ୍ କରାଯାଇଛି",
+   "ସହାୟତା",
+   "ସେଟିଂସ୍"
+  ],
+  "search": [
+   "ସର୍ଚ୍ଚ"
+  ],
+  "speak": [
+   "ବର୍ତ୍ତମାନ କୁହନ୍ତୁ",
+   "ସ୍ପିଚ ଚିହ୍ନଟକରଣ"
+  ],
+  "voice": [
+   "voice"
+  ],
+  "voice_search": [
+   "ସ୍ୱର ମାଧ୍ୟମରେ ଖୋଜନ୍ତୁ"
+  ]
+ },
+ "pa": {
+  "mic": [
+   "ਮਾਈਕ੍ਰੋਫ਼ੋਨ",
+   "ਮਾਈਕ੍ਰੋਫੋਨ",
+   "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਅਣਮਿਊਟ ਕਰੋ",
+   "ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਮਿਊਟ ਕਰੋ"
+  ],
+  "not_it": [
+   "ਅਨੁਮਤੀਆਂ",
+   "ਆਗਿਆ ਦਿਓ",
+   "ਚੁਣੋ",
+   "ਚੋਣਾਂ",
+   "ਡੀਵਾਈਸ",
+   "ਬਲਾਕ ਕਰੋ",
+   "ਬਲੌਕ ਕੀਤਾ",
+   "ਸਹਾਇਤਾ",
+   "ਸੈਟਿੰਗਾਂ",
+   "ਹੋਰ ਜਾਣੋ"
+  ],
+  "search": [
+   "ਖੋਜੋ"
+  ],
+  "speak": [
+   "ਬੋਲੀ ਪਛਾਣ",
+   "ਹੁਣ ਬੋਲੋ"
+  ],
+  "voice": [
+   "ਅਵਾਜ਼",
+   "ਮਨੁੱਖੀ ਆਵਾਜ਼"
+  ],
+  "voice_search": [
+   "ਅਵਾਜ਼ ਨਾਲ ਖੋਜੋ"
+  ]
+ },
+ "pl": {
+  "mic": [
+   "mikrofon",
+   "wycisz mikrofon",
+   "włącz mikrofon"
+  ],
+  "not_it": [
+   "blokuj",
+   "dowiedz się więcej",
+   "opcje",
+   "pomoc",
+   "uprawnienia",
+   "urządzenie",
+   "ustawienia",
+   "wybierz",
+   "zablokowane",
+   "zezwalaj"
+  ],
+  "search": [
+   "szukaj"
+  ],
+  "speak": [
+   "mów teraz",
+   "rozpoznawanie mowy"
+  ],
+  "voice": [
+   "głos",
+   "głos ludzki"
+  ],
+  "voice_search": [
+   "wyszukaj głosem"
+  ]
+ },
+ "pt-BR": {
+  "mic": [
+   "ativar microfone",
+   "desativar microfone",
+   "microfone"
+  ],
+  "not_it": [
+   "ajuda",
+   "bloqueado",
+   "bloquear",
+   "configurações",
+   "dispositivo",
+   "escolher",
+   "opções",
+   "permissões",
+   "permitir",
+   "saiba mais",
+   "selecionar"
+  ],
+  "search": [
+   "pesquise"
+  ],
+  "speak": [
+   "fale agora",
+   "reconhecimento de fala"
+  ],
+  "voice": [
+   "voz"
+  ],
+  "voice_search": [
+   "pesquisar por voz"
+  ]
+ },
+ "pt-PT": {
+  "mic": [
+   "desativar microfone",
+   "microfone",
+   "reativar microfone"
+  ],
+  "not_it": [
+   "ajuda",
+   "bloqueado",
+   "bloquear",
+   "definições",
+   "dispositivo",
+   "escolher",
+   "opções",
+   "permissões",
+   "permitir",
+   "saiba mais",
+   "selecionar"
+  ],
+  "search": [
+   "pesquisar"
+  ],
+  "speak": [
+   "falar agora",
+   "reconhecimento de voz"
+  ],
+  "voice": [
+   "voz",
+   "voz humana"
+  ],
+  "voice_search": [
+   "pesquisar por voz"
+  ]
+ },
+ "ro": {
+  "mic": [
+   "activează sunetul microfonului",
+   "dezactivează sunetul microfonului",
+   "microfon"
+  ],
+  "not_it": [
+   "află mai multe",
+   "ajutor",
+   "alegeți",
+   "blocat",
+   "blochează",
+   "dispozitiv",
+   "opțiuni",
+   "permisiuni",
+   "permite",
+   "selectează",
+   "setări"
+  ],
+  "search": [
+   "caută"
+  ],
+  "speak": [
+   "recunoaștere vocală",
+   "rostește acum"
+  ],
+  "voice": [
+   "voce",
+   "voce umană"
+  ],
+  "voice_search": [
+   "căutare vocală"
+  ]
+ },
+ "ru": {
+  "mic": [
+   "включить микрофон",
+   "микрофон",
+   "отключить микрофон"
+  ],
+  "not_it": [
+   "блокировать",
+   "выбрать",
+   "заблокировано",
+   "настройки",
+   "параметры",
+   "подробнее",
+   "разрешения",
+   "разрешить",
+   "справка",
+   "устройство"
+  ],
+  "search": [
+   "поиск"
+  ],
+  "speak": [
+   "говорите",
+   "распознавание речи"
+  ],
+  "voice": [
+   "голос",
+   "микрофон"
+  ],
+  "voice_search": [
+   "голосовой поиск"
+  ]
+ },
+ "si": {
+  "mic": [
+   "මයික්රෆෝනය",
+   "මයික්රෆෝනය නිහඬ කරන්න",
+   "මයික්රෆෝනය නිහඬ කිරීම ඉවත් කරන්න"
+  ],
+  "not_it": [
+   "අභිප්රේත",
+   "අවසර",
+   "අවහිර කරන්න",
+   "ඉඩදෙන්න",
+   "උදවු",
+   "උපාංගය",
+   "තව දැන ගන්න",
+   "තෝරන්න",
+   "බාධාකළ",
+   "සැකසුම්"
+  ],
+  "search": [
+   "සොයන්න"
+  ],
+  "speak": [
+   "කථන හඳුනා ගැනීම",
+   "දැන් පවසන්න"
+  ],
+  "voice": [
+   "හඬ"
+  ],
+  "voice_search": [
+   "හඬ අනුව සොයන්න"
+  ]
+ },
+ "sk": {
+  "mic": [
+   "mikrofón",
+   "vypnúť mikrofón",
+   "zapnúť mikrofón"
+  ],
+  "not_it": [
+   "blokované",
+   "blokovať",
+   "možnosti",
+   "nastavenia",
+   "pomocník",
+   "povolenia",
+   "povoliť",
+   "vybrať",
+   "zariadenie",
+   "zvoliť",
+   "ďalšie informácie"
+  ],
+  "search": [
+   "vyhľadávanie"
+  ],
+  "speak": [
+   "hovorte",
+   "rozpoznávanie reči"
+  ],
+  "voice": [
+   "hlas",
+   "ľudský hlas"
+  ],
+  "voice_search": [
+   "vyhľadávanie podľa hlasu"
+  ]
+ },
+ "sl": {
+  "mic": [
+   "izklopi mikrofon",
+   "mikrofon",
+   "vklopi mikrofon"
+  ],
+  "not_it": [
+   "blokiraj",
+   "blokirano",
+   "dovoli",
+   "dovoljenja",
+   "izberi",
+   "možnosti",
+   "naprava",
+   "nastavitve",
+   "pomoč",
+   "več o tem"
+  ],
+  "search": [
+   "išči"
+  ],
+  "speak": [
+   "prepoznavanje govora",
+   "začnite govoriti"
+  ],
+  "voice": [
+   "glasovne nastavitve",
+   "človeški glas"
+  ],
+  "voice_search": [
+   "glasovno iskanje"
+  ]
+ },
+ "sq": {
+  "mic": [
+   "aktivizo mikrofonin",
+   "mikrofon",
+   "mikrofoni",
+   "çaktivizo mikrofonin"
+  ],
+  "not_it": [
+   "bllokoje",
+   "cilësimet",
+   "lejet",
+   "lejo",
+   "mëso më shumë",
+   "ndihma",
+   "opsionet",
+   "pajisja",
+   "përzgjidhe",
+   "të bllokuara",
+   "zgjidh"
+  ],
+  "search": [
+   "kërko"
+  ],
+  "speak": [
+   "fol tani",
+   "njohja e ligjërimit"
+  ],
+  "voice": [
+   "voice",
+   "zëri njerëzor"
+  ],
+  "voice_search": [
+   "kërko me zë"
+  ]
+ },
+ "sr": {
+  "mic": [
+   "искључи звук микрофона",
+   "микрофон",
+   "укључи звук микрофона"
+  ],
+  "not_it": [
+   "блокирано",
+   "блокирај",
+   "дозволе",
+   "дозволи",
+   "изабери",
+   "одабери",
+   "опције",
+   "подешавања",
+   "помоћ",
+   "сазнајте више",
+   "уређај"
+  ],
+  "search": [
+   "претражи"
+  ],
+  "speak": [
+   "почните да говорите",
+   "препознавање говора"
+  ],
+  "voice": [
+   "глас",
+   "људски глас"
+  ],
+  "voice_search": [
+   "претражујте гласом"
+  ]
+ },
+ "sr-Latn": {
+  "mic": [
+   "isključi zvuk mikrofona",
+   "mikrofon",
+   "uključi zvuk mikrofona"
+  ],
+  "not_it": [
+   "blokiraj",
+   "blokirano",
+   "dozvole",
+   "dozvoli",
+   "izaberi",
+   "odaberi",
+   "opcije",
+   "podešavanja",
+   "pomoć",
+   "saznajte više",
+   "uređaj"
+  ],
+  "search": [
+   "pretraži"
+  ],
+  "speak": [
+   "počnite da govorite",
+   "prepoznavanje govora"
+  ],
+  "voice": [
+   "glas"
+  ],
+  "voice_search": [
+   "pretražujte glasom"
+  ]
+ },
+ "sv": {
+  "mic": [
+   "mikrofon",
+   "slå på mikrofonen",
+   "stäng av mikrofonen"
+  ],
+  "not_it": [
+   "alternativ",
+   "behörigheter",
+   "blockera",
+   "blockerat",
+   "enhet",
+   "hjälp",
+   "inställningar",
+   "läs mer",
+   "tillåt",
+   "välj"
+  ],
+  "search": [
+   "sök"
+  ],
+  "speak": [
+   "prata nu",
+   "taligenkänning"
+  ],
+  "voice": [
+   "mikrofon",
+   "röst"
+  ],
+  "voice_search": [
+   "röstsökning"
+  ]
+ },
+ "sw": {
+  "mic": [
+   "maikrofoni",
+   "washa maikrofoni",
+   "zima maikrofoni"
+  ],
+  "not_it": [
+   "chagua",
+   "chaguo",
+   "idhini",
+   "kifaa",
+   "kumezuiwa",
+   "mipangilio",
+   "pata maelezo zaidi",
+   "ruhusu",
+   "usaidizi",
+   "zuia"
+  ],
+  "search": [
+   "tafuta"
+  ],
+  "speak": [
+   "ongea sasa",
+   "utambuzi wa matamshi"
+  ],
+  "voice": [
+   "sauti"
+  ],
+  "voice_search": [
+   "tafuta kwa kutamka"
+  ]
+ },
+ "ta": {
+  "mic": [
+   "மைக்ரோஃபோன்",
+   "மைக்ரோஃபோனின் ஒலியை இயக்கு",
+   "மைக்ரோஃபோனை ஒலியடக்கு",
+   "மைக்ரோஃபோன்"
+  ],
+  "not_it": [
+   "அனுமதி",
+   "அனுமதிகள்",
+   "அமைப்புகள்",
+   "உதவி",
+   "சாதனம்",
+   "தடு",
+   "தடுக்கப்பட்டது",
+   "தேர்ந்தெடு",
+   "தேர்வுசெய்",
+   "மேலும் அறிக",
+   "விருப்பத்தேர்வுகள்"
+  ],
+  "search": [
+   "தேடுக"
+  ],
+  "speak": [
+   "இப்போது பேசுக",
+   "பேச்சு அறிதல்"
+  ],
+  "voice": [
+   "voice",
+   "மனிதக்குரல்"
+  ],
+  "voice_search": [
+   "குரலினால் தேடு"
+  ]
+ },
+ "te": {
+  "mic": [
+   "మైక్రోఫోన్",
+   "మైక్రోఫోన్ను అన్మ్యూట్ చేయి",
+   "మైక్రోఫోన్ను మ్యూట్ చేయి"
+  ],
+  "not_it": [
+   "అనుమతించండి",
+   "అనుమతులు",
+   "ఎంచుకోండి",
+   "ఎంపికలు",
+   "డివైజ్",
+   "నిరోధించు",
+   "బ్లాక్ అయింది",
+   "మరింత తెలుసుకోండి",
+   "సహాయం",
+   "సెట్టింగ్లు"
+  ],
+  "search": [
+   "సెర్చ్"
+  ],
+  "speak": [
+   "ఇప్పుడు మాట్లాడండి",
+   "స్పీచ్ రికగ్నిషన్"
+  ],
+  "voice": [
+   "voice"
+  ],
+  "voice_search": [
+   "వాయిస్ ద్వారా వెతకండి"
+  ]
+ },
+ "th": {
+  "mic": [
+   "ปิดเสียงไมโครโฟน",
+   "เปิดเสียงไมโครโฟน",
+   "ไมโครโฟน"
+  ],
+  "not_it": [
+   "การตั้งค่า",
+   "ความช่วยเหลือ",
+   "ดูข้อมูลเพิ่มเติม",
+   "ตัวเลือก",
+   "ถูกบล็อก",
+   "บล็อก",
+   "สิทธิ์",
+   "อนุญาต",
+   "อุปกรณ์",
+   "เลือก"
+  ],
+  "search": [
+   "ค้นหา"
+  ],
+  "speak": [
+   "การจดจำคำพูด",
+   "เชิญพูดเลย"
+  ],
+  "voice": [
+   "เสียง",
+   "เสียงพูด"
+  ],
+  "voice_search": [
+   "ค้นหาด้วยเสียง"
+  ]
+ },
+ "tr": {
+  "mic": [
+   "mikrofon",
+   "mikrofonun sesini aç",
+   "mikrofonun sesini kapat"
+  ],
+  "not_it": [
+   "ayarlar",
+   "cihaz",
+   "daha fazla bilgi",
+   "engelle",
+   "engelleniyor",
+   "i̇zin ver",
+   "i̇zinler",
+   "seç",
+   "seçenekler",
+   "yardım"
+  ],
+  "search": [
+   "ara"
+  ],
+  "speak": [
+   "konuşma tanıma",
+   "şimdi konuşun"
+  ],
+  "voice": [
+   "insan sesi",
+   "ses"
+  ],
+  "voice_search": [
+   "sesle arama"
+  ]
+ },
+ "uk": {
+  "mic": [
+   "вимкнути мікрофон",
+   "мікрофон",
+   "увімкнути мікрофон"
+  ],
+  "not_it": [
+   "блокувати",
+   "вибрати",
+   "довідка",
+   "дозволи",
+   "дозволити",
+   "докладніше",
+   "заблоковано",
+   "налаштування",
+   "параметри",
+   "пристрій"
+  ],
+  "search": [
+   "пошук"
+  ],
+  "speak": [
+   "диктуйте",
+   "розпізнавання мовлення"
+  ],
+  "voice": [
+   "голос"
+  ],
+  "voice_search": [
+   "пошук голосом"
+  ]
+ },
+ "ur": {
+  "mic": [
+   "مائیکروفون",
+   "مائیکروفون کو خاموش کریں",
+   "مائیکروفون کی آواز چالو کریں"
+  ],
+  "not_it": [
+   "آلہ",
+   "اجازت دیں",
+   "اجازتیں",
+   "اختیارات",
+   "ترتیبات",
+   "مدد",
+   "مزید جانیں",
+   "مسدود کردہ",
+   "مسدود کریں",
+   "منتخب کریں"
+  ],
+  "search": [
+   "تلاش کریں"
+  ],
+  "speak": [
+   "اب بولیں",
+   "اسپیچ شناخت"
+  ],
+  "voice": [
+   "آواز",
+   "صوت"
+  ],
+  "voice_search": [
+   "آواز کے ذریعے تلاش کریں"
+  ]
+ },
+ "uz": {
+  "mic": [
+   "mikrofon",
+   "mikrofon ovozini yoqish",
+   "mikrofonni ovozsiz qilish"
+  ],
+  "not_it": [
+   "batafsil",
+   "bloklangan",
+   "parametrlar",
+   "qurilma",
+   "ruxsat berish",
+   "ruxsatlar",
+   "sozlamalar",
+   "tanlang",
+   "tanlash",
+   "taqiqlash",
+   "yordam"
+  ],
+  "search": [
+   "qidiruv"
+  ],
+  "speak": [
+   "gapiring",
+   "nutqni aniqlash"
+  ],
+  "voice": [
+   "ovoz"
+  ],
+  "voice_search": [
+   "ovozli qidiruv"
+  ]
+ },
+ "vi": {
+  "mic": [
+   "bật micrô",
+   "micrô",
+   "tắt micrô"
+  ],
+  "not_it": [
+   "bị chặn",
+   "cho phép",
+   "chặn",
+   "chọn",
+   "cài đặt",
+   "quyền",
+   "thiết bị",
+   "trợ giúp",
+   "tìm hiểu thêm",
+   "tùy chọn"
+  ],
+  "search": [
+   "tìm kiếm"
+  ],
+  "speak": [
+   "nhận dạng lời nói",
+   "nói ngay bây giờ"
+  ],
+  "voice": [
+   "thoại",
+   "tiếng nói"
+  ],
+  "voice_search": [
+   "tìm kiếm bằng giọng nói"
+  ]
+ },
+ "zh-CN": {
+  "mic": [
+   "取消麦克风静音",
+   "将麦克风静音",
+   "麦克风"
+  ],
+  "not_it": [
+   "了解详情",
+   "允许",
+   "屏蔽",
+   "已阻止",
+   "帮助",
+   "权限",
+   "设备",
+   "设置",
+   "选择",
+   "选项"
+  ],
+  "search": [
+   "搜索"
+  ],
+  "speak": [
+   "语音识别",
+   "请开始说话"
+  ],
+  "voice": [
+   "人聲",
+   "语音"
+  ],
+  "voice_search": [
+   "语音搜索"
+  ]
+ },
+ "zh-HK": {
+  "mic": [
+   "咪高風",
+   "將麥克風取消靜音",
+   "將麥克風設定為靜音",
+   "麥克風"
+  ],
+  "not_it": [
+   "允許",
+   "封鎖",
+   "已封鎖",
+   "權限",
+   "瞭解更多資料",
+   "裝置",
+   "設定",
+   "說明",
+   "選取",
+   "選擇",
+   "選項"
+  ],
+  "search": [
+   "搜尋"
+  ],
+  "speak": [
+   "語音識別",
+   "請說話"
+  ],
+  "voice": [
+   "語音"
+  ],
+  "voice_search": [
+   "語音搜尋"
+  ]
+ },
+ "zh-TW": {
+  "mic": [
+   "開啟麥克風",
+   "關閉麥克風",
+   "麥克風"
+  ],
+  "not_it": [
+   "允許",
+   "封鎖",
+   "已封鎖",
+   "權限",
+   "瞭解詳情",
+   "裝置",
+   "設定",
+   "說明",
+   "選取",
+   "選擇",
+   "選項"
+  ],
+  "search": [
+   "搜尋"
+  ],
+  "speak": [
+   "語音辨識",
+   "請說話"
+  ],
+  "voice": [
+   "人聲",
+   "語音"
+  ],
+  "voice_search": [
+   "語音搜尋"
+  ]
+ },
+ "zu": {
+  "mic": [
+   "imakhrofoni",
+   "imakrofoni",
+   "thulisa imakrofoni",
+   "vula imakrofoni"
+  ],
+  "not_it": [
+   "funda kabanzi",
+   "idivayisi",
+   "izilungiselelo",
+   "izimvume",
+   "izinketho",
+   "khetha",
+   "kuvinjelwe",
+   "usizo",
+   "vimba",
+   "vumela"
+  ],
+  "search": [
+   "sesha"
+  ],
+  "speak": [
+   "khuluma manje",
+   "ukubonwa kwengxoxo"
+  ],
+  "voice": [
+   "izwi"
+  ],
+  "voice_search": [
+   "sesha ngezwi"
+  ]
+ }
+}
